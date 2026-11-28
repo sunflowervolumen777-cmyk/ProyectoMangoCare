@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "895917413784",
+    "project_id": "appmangocare",
+    "storage_bucket": "appmangocare.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:895917413784:android:f7bcd4acfb4d3159c207ed",
+        "android_client_info": {
+          "package_name": "com.bale.mangocare"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNBsnHlq0Da37Tax6cAruWGrH_kwHQ99c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
