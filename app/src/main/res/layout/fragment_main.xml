@@ -57,7 +57,6 @@
                     android:textColor="#2D1B36"
                     android:textSize="14sp" />
 
-                <!-- AQUÍ AGREGAMOS EL ID -->
                 <TextView
                     android:id="@+id/tvPendingCareCount"
                     android:layout_width="wrap_content"
@@ -78,7 +77,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Fila de 2 mini tarjetas -->
         <LinearLayout
             android:id="@+id/layoutMiniCards"
             android:layout_width="match_parent"
@@ -104,7 +102,6 @@
                     <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@android:drawable/ic_menu_agenda" app:tint="@color/white"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Medicamentos" android:textColor="@color/white" android:textStyle="bold" android:layout_marginTop="8dp"/>
 
-                    <!-- AQUÍ AGREGAMOS EL ID -->
                     <TextView
                         android:id="@+id/tvPendingMedsCount"
                         android:layout_width="wrap_content"
@@ -131,7 +128,6 @@
                     <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@android:drawable/ic_menu_myplaces" app:tint="@color/white"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Paseos" android:textColor="@color/white" android:textStyle="bold" android:layout_marginTop="8dp"/>
 
-                    <!-- AQUÍ AGREGAMOS EL ID -->
                     <TextView
                         android:id="@+id/tvWalksCount"
                         android:layout_width="wrap_content"

@@ -19,7 +19,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- La tarjeta blanca ahora es más pequeña -->
     <com.google.android.material.card.MaterialCardView
         style="@style/MangoCareCardWhite"
         android:layout_width="match_parent"
@@ -45,7 +44,6 @@
                 android:textSize="16sp"
                 android:layout_marginBottom="16dp"/>
 
-            <!-- El RecyclerView ahora tiene la altura justa -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewReminders"
                 android:layout_width="match_parent"

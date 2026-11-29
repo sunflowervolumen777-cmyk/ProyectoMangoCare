@@ -21,7 +21,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Botón Editar (Lápiz) -->
+        <!-- Botón Editar -->
         <ImageView
             android:id="@+id/btnEditPet"
             android:layout_width="32dp"
@@ -63,7 +63,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/imgPetProfile" />
 
-        <!-- TableLayout para las etiquetas (Especie, Edad, Peso) -->
         <TableLayout
             android:id="@+id/tablePetInfo"
             android:layout_width="wrap_content"
@@ -175,7 +174,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Botones de Acciones Extras (Compartir / Web) -->
         <LinearLayout
             android:id="@+id/layoutMoreActions"
             android:layout_width="match_parent"

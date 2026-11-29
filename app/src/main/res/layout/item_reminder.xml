@@ -32,7 +32,6 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
-        <!-- Aquí mostraremos la mascota y la hora -->
         <TextView
             android:id="@+id/tvReminderDetailsItem"
             android:layout_width="wrap_content"

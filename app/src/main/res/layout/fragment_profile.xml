@@ -42,7 +42,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvTitleProfile" />
 
-        <!-- Nombre (Alineado al centro para que no se vea raro) -->
+        <!-- Nombre -->
         <TextView
             android:id="@+id/tvUserName"
             android:layout_width="match_parent"
@@ -86,7 +86,6 @@
                 android:orientation="vertical"
                 android:paddingVertical="8dp">
 
-                <!-- Opción: Editar Perfil (NUEVA) -->
                 <LinearLayout
                     android:id="@+id/layoutEditProfile"
                     android:layout_width="match_parent"
@@ -102,7 +101,6 @@
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginHorizontal="16dp"/>
 
-                <!-- Opción: Mis mascotas -->
                 <LinearLayout
                     android:id="@+id/layoutMyPets"
                     android:layout_width="match_parent"
@@ -118,7 +116,6 @@
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginHorizontal="16dp"/>
 
-                <!-- Opción: Notificaciones -->
                 <LinearLayout
                     android:id="@+id/layoutNotifications"
                     android:layout_width="match_parent"
@@ -134,7 +131,6 @@
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginHorizontal="16dp"/>
 
-                <!-- Opción: Privacidad -->
                 <LinearLayout
                     android:id="@+id/layoutPrivacy"
                     android:layout_width="match_parent"

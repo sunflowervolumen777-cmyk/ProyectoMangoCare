@@ -21,7 +21,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Decoración: Estrellitas -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -54,7 +53,6 @@
             android:layout_marginTop="24dp"
             android:layout_marginEnd="24dp"/>
 
-        <!-- Icono de Alerta (Triángulo) -->
         <TextView
             android:id="@+id/imgAlertIcon"
             android:layout_width="wrap_content"
@@ -66,7 +64,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnBackEmergency" />
 
-        <!-- Título Estilizado -->
         <LinearLayout
             android:id="@+id/layoutTitle"
             android:layout_width="wrap_content"
@@ -95,7 +92,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Subtítulo -->
         <TextView
             android:id="@+id/tvEmergencySubtitle"
             android:layout_width="wrap_content"
@@ -129,7 +125,6 @@
                 android:padding="16dp"
                 android:gravity="center_vertical">
 
-                <!-- Foto -->
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/imgEmergencyPhoto"
                     android:layout_width="100dp"
@@ -139,7 +134,6 @@
                     app:strokeColor="@color/vibrant_pink"
                     app:strokeWidth="3dp" />
 
-                <!-- Detalles -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -163,7 +157,6 @@
                             android:textStyle="bold"
                             android:fontFamily="serif"/>
 
-                        <!-- Símbolo del género controlado por código -->
                         <TextView
                             android:id="@+id/tvEmergencyGender"
                             android:layout_width="wrap_content"
@@ -175,7 +168,6 @@
                             android:textStyle="bold"/>
                     </LinearLayout>
 
-                    <!-- Tags Edad y Peso -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -206,14 +198,12 @@
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <!-- Línea divisoria -->
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:background="#33FFFFFF"
                         android:layout_marginVertical="8dp"/>
 
-                    <!-- Info Médica -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

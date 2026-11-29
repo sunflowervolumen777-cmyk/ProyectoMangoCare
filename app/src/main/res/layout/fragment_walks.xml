@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Historial de Paseos 🗺️"
+        android:text="Historial de Paseos"
         android:textColor="@color/text_white"
         android:textSize="24sp"
         android:textStyle="bold"

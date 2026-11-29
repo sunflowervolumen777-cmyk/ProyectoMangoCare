@@ -43,7 +43,6 @@
             android:textSize="13sp" />
     </LinearLayout>
 
-    <!-- Estado a la derecha -->
     <TextView
         android:id="@+id/tvItemHealthStatus"
         android:layout_width="wrap_content"

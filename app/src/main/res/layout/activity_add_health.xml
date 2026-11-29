@@ -120,7 +120,7 @@
                 app:cornerRadius="16dp" />
         </LinearLayout>
 
-        <!-- Botón Guardar (El que te estaba dando error) -->
+        <!-- Botón Guardar -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveHealth"
             style="@style/MangoCareButton"
