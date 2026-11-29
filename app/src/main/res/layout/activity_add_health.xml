@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_gradient"
+    android:background="@drawable/bg_magical"
     android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -20,11 +20,12 @@
             android:textColor="@color/text_white"
             android:textSize="24sp"
             android:textStyle="bold"
+            android:fontFamily="serif"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Tipo de registro -->
+        <!-- Tipo -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilHealthType"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
@@ -45,7 +46,7 @@
                 android:textColor="@color/text_white" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Título / Nombre -->
+        <!-- Nombre -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilHealthTitle"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -81,33 +82,57 @@
                 android:id="@+id/etHealthDesc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Detalles (Ej. 1 pastilla cada 12h, fecha)"
+                android:hint="Detalles (Ej. 1 pastilla cada 12h)"
                 android:inputType="textMultiLine"
                 android:textColor="@color/text_white" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSaveHealth"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_marginTop="32dp"
-            android:backgroundTint="@color/vibrant_pink"
-            android:text="Guardar Registro"
-            android:textSize="16sp"
-            app:cornerRadius="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilHealthDesc" />
-
-        <ProgressBar
-            android:id="@+id/progressBarHealth"
-            android:layout_width="wrap_content"
+        <!-- Fecha y Hora -->
+        <LinearLayout
+            android:id="@+id/layoutDateHour"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:visibility="gone"
+            android:orientation="horizontal"
+            android:weightSum="2"
+            app:layout_constraintTop_toBottomOf="@id/tilHealthDesc">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHealthDate"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Fecha"
+                android:backgroundTint="@color/dark_purple_surface"
+                app:strokeColor="@color/vibrant_pink"
+                app:strokeWidth="1dp"
+                app:cornerRadius="16dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHealthTime"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="Hora"
+                android:backgroundTint="@color/dark_purple_surface"
+                app:strokeColor="@color/vibrant_pink"
+                app:strokeWidth="1dp"
+                app:cornerRadius="16dp" />
+        </LinearLayout>
+
+        <!-- Botón Guardar (El que te estaba dando error) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveHealth"
+            style="@style/MangoCareButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="Guardar Registro"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnSaveHealth" />
+            app:layout_constraintTop_toBottomOf="@id/layoutDateHour" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

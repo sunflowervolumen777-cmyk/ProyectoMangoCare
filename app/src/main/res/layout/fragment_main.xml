@@ -57,11 +57,13 @@
                     android:textColor="#2D1B36"
                     android:textSize="14sp" />
 
+                <!-- AQUÍ AGREGAMOS EL ID -->
                 <TextView
+                    android:id="@+id/tvPendingCareCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="3 cuidados pendientes"
+                    android:text="0 cuidados pendientes"
                     android:textColor="#2D1B36"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -101,7 +103,15 @@
                     android:orientation="vertical">
                     <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@android:drawable/ic_menu_agenda" app:tint="@color/white"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Medicamentos" android:textColor="@color/white" android:textStyle="bold" android:layout_marginTop="8dp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1 pendiente" android:textColor="@color/white" android:textSize="12sp"/>
+
+                    <!-- AQUÍ AGREGAMOS EL ID -->
+                    <TextView
+                        android:id="@+id/tvPendingMedsCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 pendientes"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -120,7 +130,15 @@
                     android:orientation="vertical">
                     <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@android:drawable/ic_menu_myplaces" app:tint="@color/white"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Paseos" android:textColor="@color/white" android:textStyle="bold" android:layout_marginTop="8dp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 registrados" android:textColor="@color/white" android:textSize="12sp"/>
+
+                    <!-- AQUÍ AGREGAMOS EL ID -->
+                    <TextView
+                        android:id="@+id/tvWalksCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 registrados"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

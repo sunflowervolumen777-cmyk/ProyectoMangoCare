@@ -3,10 +3,8 @@ package com.bale.mangocare.ui.pets;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
-import android.widget.ProgressBar;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
@@ -19,25 +17,21 @@ import com.bale.mangocare.data.model.PetModel;
 import com.bale.mangocare.data.model.ReminderModel;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class AddReminderActivity extends AppCompatActivity {
 
     private AutoCompleteTextView dropdownPet, dropdownType;
     private TextInputEditText etTitle;
     private MaterialButton btnDate, btnTime, btnSave;
-    private ProgressBar progressBar;
 
     private String selectedDate = "";
     private String selectedTime = "";
     private String selectedPetId = "";
+    private String selectedPetName = "";
 
     private FirebaseFirestore db;
     private FirebaseAuth auth;
-
-    // Lista para mapear el nombre de la mascota con su ID
     private List<PetModel> petList = new ArrayList<>();
 
     @Override
@@ -54,9 +48,7 @@ public class AddReminderActivity extends AppCompatActivity {
         btnDate = findViewById(R.id.btnSelectDate);
         btnTime = findViewById(R.id.btnSelectTime);
         btnSave = findViewById(R.id.btnSaveReminder);
-        progressBar = findViewById(R.id.progressBarReminder);
 
-        // Configurar tipos
         String[] types = {"Alimentación", "Medicamento", "Paseo", "Consulta", "Otro"};
         dropdownType.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, types));
 
@@ -81,9 +73,10 @@ public class AddReminderActivity extends AppCompatActivity {
                     ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, petNames);
                     dropdownPet.setAdapter(adapter);
 
-                    // Capturar qué mascota seleccionó
+                    // Cuando el usuario hace clic en el desplegable, guardamos el ID y Nombre
                     dropdownPet.setOnItemClickListener((parent, view, position, id) -> {
                         selectedPetId = petList.get(position).getId();
+                        selectedPetName = petList.get(position).getNombre();
                     });
                 });
     }
@@ -101,7 +94,6 @@ public class AddReminderActivity extends AppCompatActivity {
 
         btnTime.setOnClickListener(v -> {
             TimePickerDialog timePicker = new TimePickerDialog(this, (view, hourOfDay, minute) -> {
-                // Formato de 24 horas
                 selectedTime = String.format("%02d:%02d", hourOfDay, minute);
                 btnTime.setText(selectedTime);
             }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true);
@@ -110,20 +102,24 @@ public class AddReminderActivity extends AppCompatActivity {
     }
 
     private void guardarRecordatorio() {
-        String type = dropdownType.getText().toString();
+        String type = dropdownType.getText().toString().trim();
         String title = etTitle.getText().toString().trim();
-        String petName = dropdownPet.getText().toString();
 
-        if (selectedPetId.isEmpty() || title.isEmpty() || type.isEmpty() || selectedDate.isEmpty() || selectedTime.isEmpty()) {
+        // Validaciones estrictas
+        if (selectedPetId.isEmpty()) {
+            Toast.makeText(this, "Debes seleccionar una mascota de la lista", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (title.isEmpty() || type.isEmpty() || selectedDate.isEmpty() || selectedTime.isEmpty()) {
             Toast.makeText(this, "Por favor llena todos los campos", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        progressBar.setVisibility(View.VISIBLE);
         btnSave.setEnabled(false);
+        btnSave.setText("Guardando...");
 
         String userId = auth.getCurrentUser().getUid();
-        ReminderModel reminder = new ReminderModel(selectedPetId, petName, title, selectedDate, selectedTime, type);
+        ReminderModel reminder = new ReminderModel(selectedPetId, selectedPetName, title, selectedDate, selectedTime, type);
 
         db.collection("usuarios").document(userId)
                 .collection("recordatorios")
@@ -134,8 +130,8 @@ public class AddReminderActivity extends AppCompatActivity {
                     finish();
                 })
                 .addOnFailureListener(e -> {
-                    progressBar.setVisibility(View.GONE);
                     btnSave.setEnabled(true);
+                    btnSave.setText("Guardar Recordatorio");
                     Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }

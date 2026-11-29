@@ -32,13 +32,15 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
+        <!-- Aquí mostraremos la mascota y la hora -->
         <TextView
             android:id="@+id/tvReminderDetailsItem"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="08:00"
+            android:layout_marginTop="2dp"
+            android:text="Mango • 08:00"
             android:textColor="#666666"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 
     <com.google.android.material.checkbox.MaterialCheckBox

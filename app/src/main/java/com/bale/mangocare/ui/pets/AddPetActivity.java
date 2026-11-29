@@ -35,11 +35,11 @@ public class AddPetActivity extends AppCompatActivity {
     private MaterialButton btnSave;
     private ProgressBar progressBar;
     private ShapeableImageView imgSelectPhoto;
-    private Uri imageUri; // Aquí se guarda la foto de la galería
-
+    private Uri imageUri;
     private FirebaseFirestore db;
     private FirebaseAuth auth;
 
+    private AutoCompleteTextView dropdownGender;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -62,6 +62,10 @@ public class AddPetActivity extends AppCompatActivity {
         String[] species = {"Perro", "Gato", "Ave", "Roedor", "Otro"};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, species);
         dropdownSpecies.setAdapter(adapter);
+
+        dropdownGender = findViewById(R.id.dropdownGender);
+        String[] genders = {"Macho", "Hembra"};
+        dropdownGender.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, genders));
 
         // Abrir galería al tocar la foto
         imgSelectPhoto.setOnClickListener(v -> {
@@ -150,7 +154,10 @@ public class AddPetActivity extends AppCompatActivity {
     }
 
     private void savePetToFirestore(String userId, String name, String species, String breed, String age, String weight, String photoUrl) {
-        PetModel newPet = new PetModel(name, species, breed, age, weight, "");
+        // Agregamos el género al constructor
+        String gender = dropdownGender.getText().toString().trim();
+        PetModel newPet = new PetModel(name, species, breed, age, weight, "", gender);
+
         newPet.setPhotoUrl(photoUrl); // Guardamos la URL de la foto
 
         db.collection("usuarios").document(userId)

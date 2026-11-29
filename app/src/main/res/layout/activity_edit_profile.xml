@@ -34,16 +34,34 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnBackEdit" />
 
+        <!-- Foto de perfil -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgEditAvatar"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginTop="24dp"
+            android:background="@color/dark_purple_surface"
+            android:padding="24dp"
+            android:src="@android:drawable/ic_menu_myplaces"
+            app:tint="@color/vibrant_pink"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+            app:strokeColor="@color/vibrant_pink"
+            app:strokeWidth="3dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitleEditProfile" />
+
+        <!-- Nombre (Ahora va debajo de la foto) -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilEditName"
             style="@style/MangoCareInput"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="24dp"
             android:hint="Nombre completo"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvTitleEditProfile">
+            app:layout_constraintTop_toBottomOf="@id/imgEditAvatar">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEditName"
@@ -53,6 +71,7 @@
                 android:textColor="@color/text_white" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Teléfono -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilEditPhone"
             style="@style/MangoCareInput"
@@ -72,6 +91,7 @@
                 android:textColor="@color/text_white" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Botón Guardar -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveProfile"
             style="@style/MangoCareButton"

@@ -10,11 +10,10 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.bale.mangocare.ui.pets.AddReminderActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.Source;
 import com.bale.mangocare.R;
 import com.bale.mangocare.data.model.ReminderModel;
 import com.bale.mangocare.ui.adapters.ReminderAdapter;
@@ -62,8 +61,9 @@ public class CareFragment extends Fragment {
         if (auth.getCurrentUser() == null) return;
         String userId = auth.getCurrentUser().getUid();
 
+        // Usamos Source.SERVER para forzar a que traiga los últimos datos guardados
         db.collection("usuarios").document(userId).collection("recordatorios")
-                .get()
+                .get(Source.SERVER)
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     reminderList.clear();
                     for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {

@@ -20,6 +20,7 @@ import com.bale.mangocare.R;
 import com.bale.mangocare.data.model.PetModel;
 import com.bale.mangocare.ui.adapters.PetAdapter; // Asegúrate de importar tu adaptador
 import com.bale.mangocare.ui.pets.AddPetActivity;
+import com.google.firebase.firestore.Source;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -66,7 +67,7 @@ public class PetsFragment extends Fragment {
         String userId = auth.getCurrentUser().getUid();
 
         db.collection("usuarios").document(userId).collection("mascotas")
-                .get()
+                .get(Source.SERVER)
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         petList.clear(); // Limpiamos la lista antes de volver a cargar

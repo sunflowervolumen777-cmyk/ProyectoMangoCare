@@ -20,7 +20,16 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Foto circular grande -->
+        <!-- BOTÓN DE EDITAR (LÁPIZ) -->
+        <ImageView
+            android:id="@+id/btnEditPet"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@android:drawable/ic_menu_edit"
+            app:tint="@color/text_white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imgPetProfile"
             android:layout_width="160dp"
@@ -48,7 +57,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/imgPetProfile" />
 
-        <!-- Tags -->
         <LinearLayout
             android:id="@+id/layoutTags"
             android:layout_width="wrap_content"
@@ -64,21 +72,23 @@
             <TextView android:id="@+id/tvProfileWeight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_tag" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:text="4.2 kg" android:textColor="#2D1B36" />
         </LinearLayout>
 
-        <!-- Botón Emergencia -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnEmergency"
             style="@style/MangoCareButton"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
             android:layout_marginTop="16dp"
             android:backgroundTint="#FF5252"
             android:text="MODO EMERGENCIA"
-            android:textSize="12sp"
+            android:textSize="14sp"
+            android:paddingHorizontal="0dp"
+            app:icon="@android:drawable/ic_dialog_alert"
+            app:iconGravity="textStart"
+            app:iconTint="@color/white"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/layoutTags" />
 
-        <!-- Tarjeta Historial Médico -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardDetails"
             style="@style/MangoCareCardWhite"

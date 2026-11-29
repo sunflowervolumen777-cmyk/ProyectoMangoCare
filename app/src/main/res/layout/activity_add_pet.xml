@@ -81,6 +81,27 @@
                 android:textColor="@color/text_white" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Género -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPetGender"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:boxStrokeColor="@color/vibrant_pink"
+            app:hintTextColor="@color/vibrant_pink"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilPetSpecies">
+            <AutoCompleteTextView
+                android:id="@+id/dropdownGender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Género"
+                android:inputType="none"
+                android:textColor="@color/text_white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <!-- Raza -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPetBreed"

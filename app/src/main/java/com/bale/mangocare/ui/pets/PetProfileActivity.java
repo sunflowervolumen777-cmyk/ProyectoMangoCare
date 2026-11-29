@@ -37,10 +37,10 @@ public class PetProfileActivity extends AppCompatActivity {
     private FirebaseFirestore db;
     private FirebaseAuth auth;
     private ShapeableImageView imgPetProfile;
+    private String petIdString; // Para saber a quién actualizar
 
     private Uri newImageUri;
 
-    // ⚠️ RELLENA ESTOS DATOS CON LOS TUYOS DE CLOUDINARY
     private final String CLOUD_NAME = "vk7mv8tn";
     private final String API_KEY = "TU_API_KEY_AQUI";
     private final String UPLOAD_PRESET = "TU_UPLOAD_PRESET_AQUI";
@@ -56,25 +56,29 @@ public class PetProfileActivity extends AppCompatActivity {
         pet = (PetModel) getIntent().getSerializableExtra("pet_data");
 
         if (pet != null) {
+            petIdString = pet.getId(); // Guardamos el ID
+
             TextView tvName = findViewById(R.id.tvProfileName);
             TextView tvSpecies = findViewById(R.id.tvProfileSpecies);
             TextView tvAge = findViewById(R.id.tvProfileAge);
             TextView tvWeight = findViewById(R.id.tvProfileWeight);
 
             ImageView btnBack = findViewById(R.id.btnBack);
-            MaterialButton btnAddHealthRecord = findViewById(R.id.btnAddHealthRecord);
+            ImageView btnEditPet = findViewById(R.id.btnEditPet);
+            TextView btnAddHealthRecord = findViewById(R.id.btnAddHealthRecord);
             MaterialButton btnEmergency = findViewById(R.id.btnEmergency);
 
             imgPetProfile = findViewById(R.id.imgPetProfile);
             layoutHealthRecords = findViewById(R.id.layoutHealthRecords);
 
-            // Llenar datos de la mascota (Sin raza ni descripción)
-            tvName.setText(pet.getNombre() + " ♀"); // Agregamos el símbolo de género como en tu diseño
-            tvSpecies.setText(pet.getEspecie());
-            tvAge.setText(pet.getEdad().isEmpty() ? "N/A" : pet.getEdad());
-            tvWeight.setText(pet.getPeso().isEmpty() ? "N/A" : pet.getPeso() + " kg");
+            // EVENTO PARA EDITAR LA MASCOTA
+            btnEditPet.setOnClickListener(v -> {
+                Intent intent = new Intent(PetProfileActivity.this, EditPetActivity.class);
+                intent.putExtra("pet_data", pet);
+                startActivity(intent);
+            });
 
-            // Mostrar foto de perfil si ya tiene una
+            // Cargar foto
             if (pet.getPhotoUrl() != null && !pet.getPhotoUrl().isEmpty()) {
                 Glide.with(this).load(pet.getPhotoUrl()).into(imgPetProfile);
             }
@@ -88,14 +92,14 @@ public class PetProfileActivity extends AppCompatActivity {
                 startActivity(intent);
             });
 
-            // Evento para abrir el Modo Emergencia
-            btnEmergency.setOnClickListener(v -> {
-                Intent intent = new Intent(PetProfileActivity.this, EmergencyActivity.class);
-                intent.putExtra("pet_data", pet);
-                startActivity(intent);
-            });
+            if (btnEmergency != null) {
+                btnEmergency.setOnClickListener(v -> {
+                    Intent intent = new Intent(PetProfileActivity.this, EmergencyActivity.class);
+                    intent.putExtra("pet_data", pet);
+                    startActivity(intent);
+                });
+            }
 
-            // Al tocar la foto de perfil, abrimos la galería
             imgPetProfile.setOnClickListener(v -> {
                 Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
                 startActivityForResult(intent, 200);
@@ -107,6 +111,35 @@ public class PetProfileActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         loadHealthSummary();
+        refreshPetData(); // <-- Recarga los datos al volver de editar
+    }
+
+    // Actualiza los textos dinámicamente
+    private void refreshPetData() {
+        if (auth.getCurrentUser() == null || petIdString == null) return;
+        String userId = auth.getCurrentUser().getUid();
+
+        db.collection("usuarios").document(userId).collection("mascotas").document(petIdString).get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+                        pet = documentSnapshot.toObject(PetModel.class); // Actualizamos el objeto
+
+                        TextView tvName = findViewById(R.id.tvProfileName);
+                        TextView tvSpecies = findViewById(R.id.tvProfileSpecies);
+                        TextView tvAge = findViewById(R.id.tvProfileAge);
+                        TextView tvWeight = findViewById(R.id.tvProfileWeight);
+
+                        // Lógica del género
+                        String simbolo = "";
+                        if ("Hembra".equals(pet.getGender())) simbolo = " ♀";
+                        else if ("Macho".equals(pet.getGender())) simbolo = " ♂";
+
+                        tvName.setText(pet.getNombre() + simbolo);
+                        tvSpecies.setText(pet.getEspecie());
+                        tvAge.setText(pet.getEdad().isEmpty() ? "N/A" : pet.getEdad());
+                        tvWeight.setText(pet.getPeso().isEmpty() ? "N/A" : pet.getPeso() + " kg");
+                    }
+                });
     }
 
     private void loadHealthSummary() {
@@ -118,6 +151,7 @@ public class PetProfileActivity extends AppCompatActivity {
                 .collection("salud")
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
+                    if (layoutHealthRecords == null) return;
                     layoutHealthRecords.removeAllViews();
 
                     if (queryDocumentSnapshots.isEmpty()) {
@@ -127,11 +161,13 @@ public class PetProfileActivity extends AppCompatActivity {
                         layoutHealthRecords.addView(tvEmpty);
                     } else {
                         for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {
+                            String docId = doc.getId();
                             String type = doc.getString("type");
                             String title = doc.getString("title");
                             String desc = doc.getString("description");
+                            String date = doc.getString("date");
+                            String time = doc.getString("time");
 
-                            // Usamos el layout de item_health
                             View row = getLayoutInflater().inflate(R.layout.item_health, null);
 
                             TextView tvTitle = row.findViewById(R.id.tvItemHealthTitle);
@@ -141,7 +177,15 @@ public class PetProfileActivity extends AppCompatActivity {
 
                             tvTitle.setText(title);
                             tvDesc.setText(desc == null || desc.isEmpty() ? "Sin detalles" : desc);
-                            tvStatus.setText(type);
+
+                            // Mostramos Fecha y Hora (con un espacio en medio)
+                            if (date != null && time != null) {
+                                tvStatus.setText(date + " " + time);
+                            } else if (date != null) {
+                                tvStatus.setText(date);
+                            } else {
+                                tvStatus.setText(type);
+                            }
 
                             if (type != null) {
                                 switch (type) {
@@ -159,13 +203,32 @@ public class PetProfileActivity extends AppCompatActivity {
                                         break;
                                 }
                             }
+
+                            row.setOnLongClickListener(v -> {
+                                new androidx.appcompat.app.AlertDialog.Builder(PetProfileActivity.this)
+                                        .setTitle("Eliminar registro")
+                                        .setMessage("¿Estás seguro de que quieres borrar este registro médico?")
+                                        .setPositiveButton("Sí, borrar", (dialog, which) -> {
+                                            db.collection("usuarios").document(userId)
+                                                    .collection("mascotas").document(pet.getId())
+                                                    .collection("salud").document(docId)
+                                                    .delete()
+                                                    .addOnSuccessListener(aVoid -> {
+                                                        Toast.makeText(PetProfileActivity.this, "Registro eliminado", Toast.LENGTH_SHORT).show();
+                                                        loadHealthSummary();
+                                                    });
+                                        })
+                                        .setNegativeButton("Cancelar", null)
+                                        .show();
+                                return true;
+                            });
+
                             layoutHealthRecords.addView(row);
                         }
                     }
                 });
     }
 
-    // --- LÓGICA PARA CAMBIAR LA FOTO ---
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);

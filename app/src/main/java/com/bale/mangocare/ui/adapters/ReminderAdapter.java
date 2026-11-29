@@ -33,26 +33,24 @@ public class ReminderAdapter extends RecyclerView.Adapter<ReminderAdapter.Remind
     public void onBindViewHolder(@NonNull ReminderViewHolder holder, int position) {
         ReminderModel reminder = reminderList.get(position);
 
-        // Agregamos textos por defecto en caso de que vengan vacíos
+        // Validamos que los datos no vengan vacíos
         String title = reminder.getTitle() != null ? reminder.getTitle() : "Sin Título";
         String petName = reminder.getPetName() != null ? reminder.getPetName() : "Mascota";
         String time = reminder.getTime() != null ? reminder.getTime() : "--:--";
         String type = reminder.getType() != null ? reminder.getType() : "Tipo";
 
         holder.tvTitle.setText(title);
+        // Mostramos: "Mango • 08:00 (Alimentación)"
         holder.tvDetails.setText(petName + " • " + time + " (" + type + ")");
 
-        // Estado del checkbox
         holder.cbDone.setChecked(reminder.isCompleted());
         actualizarTachado(holder.tvTitle, reminder.isCompleted());
 
-        // Acción al marcar/desmarcar
         holder.cbDone.setOnClickListener(v -> {
             boolean isChecked = holder.cbDone.isChecked();
             reminder.setCompleted(isChecked);
             actualizarTachado(holder.tvTitle, isChecked);
 
-            // Actualizar en Firestore
             String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
             FirebaseFirestore.getInstance()
                     .collection("usuarios").document(userId)

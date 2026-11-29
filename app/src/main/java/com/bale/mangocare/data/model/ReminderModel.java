@@ -5,13 +5,14 @@ import java.io.Serializable;
 public class ReminderModel implements Serializable {
     private String id;
     private String petId;
-    private String petName; // Guardamos el nombre para mostrarlo fácil
+    private String petName;
     private String title;
-    private String date; // Ej: "2026-11-26"
-    private String time; // Ej: "08:00"
-    private String type; // Alimentación, Medicamento, Paseo, etc.
+    private String date;
+    private String time;
+    private String type;
     private boolean completed;
 
+    // Constructor vacío REQUERIDO por Firebase
     public ReminderModel() {}
 
     public ReminderModel(String petId, String petName, String title, String date, String time, String type) {
@@ -24,7 +25,6 @@ public class ReminderModel implements Serializable {
         this.completed = false;
     }
 
-    // Getters y Setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
     public String getPetId() { return petId; }

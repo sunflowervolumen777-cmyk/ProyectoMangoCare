@@ -12,14 +12,17 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.bale.mangocare.ui.main.EditProfileActivity;
+import com.bumptech.glide.Glide;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.imageview.ShapeableImageView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.bale.mangocare.R;
 import com.bale.mangocare.data.model.UserModel;
 import com.bale.mangocare.ui.auth.LoginActivity;
 import com.bale.mangocare.ui.main.MainActivity;
+import com.google.firebase.firestore.Source;
 
 public class ProfileFragment extends Fragment {
 
@@ -70,6 +73,7 @@ public class ProfileFragment extends Fragment {
             auth.signOut();
             Toast.makeText(getContext(), "Sesión cerrada", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(getActivity(), LoginActivity.class);
+            // Estos flags son vitales: limpian todo el historial de pantallas
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
         });
@@ -88,13 +92,21 @@ public class ProfileFragment extends Fragment {
         if (auth.getCurrentUser() == null) return;
         String userId = auth.getCurrentUser().getUid();
 
-        db.collection("usuarios").document(userId).get()
+        db.collection("usuarios").document(userId).get(Source.SERVER)
                 .addOnSuccessListener(documentSnapshot -> {
                     if (documentSnapshot.exists()) {
                         UserModel user = documentSnapshot.toObject(UserModel.class);
                         if (user != null) {
                             tvName.setText(user.getNombre());
                             tvEmail.setText(user.getEmail());
+
+                            // Cargar la foto de perfil
+                            ShapeableImageView imgAvatar = getView().findViewById(R.id.imgUserAvatar);
+                            if (user.getFotoPerfilUrl() != null && !user.getFotoPerfilUrl().isEmpty()) {
+                                Glide.with(this).load(user.getFotoPerfilUrl()).into(imgAvatar);
+                                imgAvatar.setPadding(0, 0, 0, 0); // Quitamos el padding si hay foto real
+                                imgAvatar.clearColorFilter();
+                            }
                         }
                     }
                 });

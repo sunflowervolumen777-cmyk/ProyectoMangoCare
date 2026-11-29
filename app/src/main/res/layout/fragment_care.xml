@@ -19,34 +19,39 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- La tarjeta blanca ahora es más pequeña -->
     <com.google.android.material.card.MaterialCardView
         style="@style/MangoCareCardWhite"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="16dp"
+        android:layout_marginBottom="80dp"
         app:layout_constraintTop_toBottomOf="@id/tvTitleCare"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="80dp">
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp">
 
             <TextView
+                android:id="@+id/tvMonthYear"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Noviembre 2026"
+                android:text="Cuidados de hoy"
                 android:textColor="#2D1B36"
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:layout_marginBottom="16dp"/>
 
+            <!-- El RecyclerView ahora tiene la altura justa -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewReminders"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="wrap_content"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:overScrollMode="never" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

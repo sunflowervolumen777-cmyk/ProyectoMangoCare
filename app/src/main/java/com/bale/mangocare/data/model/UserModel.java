@@ -5,11 +5,13 @@ public class UserModel {
     private String nombre;
     private String email;
     private String telefono;
+    private String fotoPerfilUrl; // Campo para la foto
 
     // Constructor vacío REQUERIDO por Firebase Firestore
     public UserModel() {
     }
 
+    // Constructor para el registro (ESTE ES EL QUE FALTABA)
     public UserModel(String nombre, String email, String telefono) {
         this.nombre = nombre;
         this.email = email;
@@ -28,4 +30,7 @@ public class UserModel {
 
     public String getTelefono() { return telefono; }
     public void setTelefono(String telefono) { this.telefono = telefono; }
+
+    public String getFotoPerfilUrl() { return fotoPerfilUrl; }
+    public void setFotoPerfilUrl(String fotoPerfilUrl) { this.fotoPerfilUrl = fotoPerfilUrl; }
 }
