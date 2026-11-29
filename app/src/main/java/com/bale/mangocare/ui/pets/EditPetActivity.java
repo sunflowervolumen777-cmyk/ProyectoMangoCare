@@ -1,8 +1,8 @@
 package com.bale.mangocare.ui.pets;
 
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
-import android.widget.AutoCompleteTextView;
+import android.widget.RadioGroup;
+import android.widget.RatingBar;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
@@ -17,7 +17,8 @@ import java.util.Map;
 public class EditPetActivity extends AppCompatActivity {
 
     private TextInputEditText etName, etAge, etWeight;
-    private AutoCompleteTextView dropdownGender;
+    private RadioGroup radioGroupGender;
+    private RatingBar ratingEnergy;
     private MaterialButton btnUpdate;
     private PetModel pet;
     private FirebaseFirestore db;
@@ -36,17 +37,22 @@ public class EditPetActivity extends AppCompatActivity {
         etName = findViewById(R.id.etEditPetName);
         etAge = findViewById(R.id.etEditPetAge);
         etWeight = findViewById(R.id.etEditPetWeight);
-        dropdownGender = findViewById(R.id.dropdownEditGender);
+        radioGroupGender = findViewById(R.id.radioGroupEditGender);
+        ratingEnergy = findViewById(R.id.ratingEditEnergy);
         btnUpdate = findViewById(R.id.btnUpdatePet);
-
-        String[] genders = {"Macho", "Hembra"};
-        dropdownGender.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, genders));
 
         if (pet != null) {
             etName.setText(pet.getNombre());
             etAge.setText(pet.getEdad());
             etWeight.setText(pet.getPeso());
-            dropdownGender.setText(pet.getGender() != null ? pet.getGender() : "Macho", false);
+
+            if ("Hembra".equals(pet.getGender())) {
+                radioGroupGender.check(R.id.radioEditHembra);
+            } else {
+                radioGroupGender.check(R.id.radioEditMacho);
+            }
+
+            ratingEnergy.setRating(pet.getEnergyLevel());
         }
 
         btnUpdate.setOnClickListener(v -> updatePet());
@@ -56,10 +62,16 @@ public class EditPetActivity extends AppCompatActivity {
         String name = etName.getText().toString().trim();
         String age = etAge.getText().toString().trim();
         String weight = etWeight.getText().toString().trim();
-        String gender = dropdownGender.getText().toString().trim();
 
-        if (name.isEmpty() || gender.isEmpty()) {
-            Toast.makeText(this, "El nombre y género son obligatorios", Toast.LENGTH_SHORT).show();
+        String gender = "Macho";
+        if (radioGroupGender.getCheckedRadioButtonId() == R.id.radioEditHembra) {
+            gender = "Hembra";
+        }
+
+        int energy = (int) ratingEnergy.getRating();
+
+        if (name.isEmpty()) {
+            Toast.makeText(this, "El nombre es obligatorio", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -73,6 +85,7 @@ public class EditPetActivity extends AppCompatActivity {
         updates.put("edad", age);
         updates.put("peso", weight);
         updates.put("gender", gender);
+        updates.put("energyLevel", energy);
 
         db.collection("usuarios").document(userId)
                 .collection("mascotas").document(pet.getId())

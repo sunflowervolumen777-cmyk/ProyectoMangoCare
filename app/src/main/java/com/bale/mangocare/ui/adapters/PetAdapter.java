@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.RatingBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -38,10 +39,14 @@ public class PetAdapter extends RecyclerView.Adapter<PetAdapter.PetViewHolder> {
 
         holder.tvName.setText(pet.getNombre());
 
+        holder.ratingEnergy.setRating(pet.getEnergyLevel());
+
         if (pet.getPhotoUrl() != null && !pet.getPhotoUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())
                     .load(pet.getPhotoUrl())
                     .into(holder.imgPet);
+            holder.imgPet.clearColorFilter();
+            holder.imgPet.setPadding(0, 0, 0, 0);
         } else {
             holder.imgPet.setImageResource(android.R.drawable.ic_menu_camera);
         }
@@ -62,11 +67,12 @@ public class PetAdapter extends RecyclerView.Adapter<PetAdapter.PetViewHolder> {
     public static class PetViewHolder extends RecyclerView.ViewHolder {
         TextView tvName;
         ShapeableImageView imgPet;
-
+        RatingBar ratingEnergy;
         public PetViewHolder(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tvPetName);
-            imgPet = itemView.findViewById(R.id.imgPet); // Vinculamos la imagen
+            imgPet = itemView.findViewById(R.id.imgPet);
+            ratingEnergy = itemView.findViewById(R.id.ratingPetEnergy);
         }
     }
 }

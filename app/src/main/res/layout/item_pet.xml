@@ -1,30 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="8dp"
-    android:layout_marginEnd="16dp">
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/dark_purple_surface"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/vibrant_pink"
+    app:strokeWidth="1dp">
 
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/imgPet"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:background="@color/dark_purple_surface"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
-        app:strokeColor="@color/vibrant_pink"
-        app:strokeWidth="2dp" />
-
-    <TextView
-        android:id="@+id/tvPetName"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Mango"
-        android:textColor="@color/text_white"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:fontFamily="serif" />
-</LinearLayout>
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical">
+
+        <!-- Foto de la mascota -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgPet"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:background="@color/dark_purple_bg"
+            android:padding="16dp"
+            android:src="@android:drawable/ic_menu_camera"
+            app:tint="@color/vibrant_pink"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+            app:strokeColor="@color/vibrant_pink"
+            app:strokeWidth="2dp" />
+
+        <!-- Nombre y Energía -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvPetName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nombre"
+                android:textColor="@color/text_white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:fontFamily="serif" />
+
+            <!-- Estrellitas de Energía -->
+            <RatingBar
+                android:id="@+id/ratingPetEnergy"
+                style="?android:attr/ratingBarStyleSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:isIndicator="true"
+                android:numStars="5"
+                android:progressTint="@color/soft_peach"
+                android:stepSize="1" />
+        </LinearLayout>
+
+        <!-- Flecha para indicar que se puede tocar -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="›"
+            android:textColor="@color/text_white"
+            android:textSize="28sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

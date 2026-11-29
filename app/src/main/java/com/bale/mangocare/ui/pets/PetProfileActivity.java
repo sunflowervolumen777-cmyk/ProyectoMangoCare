@@ -68,6 +68,22 @@ public class PetProfileActivity extends AppCompatActivity {
             TextView btnAddHealthRecord = findViewById(R.id.btnAddHealthRecord);
             MaterialButton btnEmergency = findViewById(R.id.btnEmergency);
 
+            MaterialButton btnShare = findViewById(R.id.btnSharePet);
+            btnShare.setOnClickListener(v -> {
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("text/plain");
+                String shareMessage = "¡Conoce a mi mascota " + pet.getNombre() + " en MangoCare!";
+                shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
+                startActivity(Intent.createChooser(shareIntent, "Compartir perfil de mascota"));
+            });
+
+            MaterialButton btnWeb = findViewById(R.id.btnWebInfo);
+            btnWeb.setOnClickListener(v -> {
+                Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.mascotasenbuenasmanos.cl/cuida-a-tu-mascota/"));
+                startActivity(webIntent);
+            });
+
+
             imgPetProfile = findViewById(R.id.imgPetProfile);
             layoutHealthRecords = findViewById(R.id.layoutHealthRecords);
 

@@ -9,6 +9,8 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.ProgressBar;
+import android.widget.RadioGroup;
+import android.widget.RatingBar;
 import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,7 +25,6 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.bale.mangocare.R;
 import com.bale.mangocare.data.model.PetModel;
-
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
@@ -32,14 +33,20 @@ public class AddPetActivity extends AppCompatActivity {
 
     private TextInputEditText etName, etBreed, etAge, etWeight;
     private AutoCompleteTextView dropdownSpecies;
+    private RadioGroup radioGroupGender;
+    private RatingBar ratingEnergy;
     private MaterialButton btnSave;
     private ProgressBar progressBar;
     private ShapeableImageView imgSelectPhoto;
     private Uri imageUri;
+
     private FirebaseFirestore db;
     private FirebaseAuth auth;
 
-    private AutoCompleteTextView dropdownGender;
+    private final String CLOUD_NAME = "vk7mv8tn";
+    private final String API_KEY = "TU_API_KEY_AQUI";
+    private final String UPLOAD_PRESET = "TU_UPLOAD_PRESET_AQUI";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -53,18 +60,17 @@ public class AddPetActivity extends AppCompatActivity {
         etAge = findViewById(R.id.etPetAge);
         etWeight = findViewById(R.id.etPetWeight);
         dropdownSpecies = findViewById(R.id.dropdownSpecies);
+        radioGroupGender = findViewById(R.id.radioGroupGender);
+        ratingEnergy = findViewById(R.id.ratingEnergy); // <-- Inicializamos
         btnSave = findViewById(R.id.btnSavePet);
         progressBar = findViewById(R.id.progressBarPet);
-        imgSelectPhoto = findViewById(R.id.imgSelectPhoto); // Asegúrate de tener esta imagen en tu XML
+        imgSelectPhoto = findViewById(R.id.imgSelectPhoto);
 
+        // Configurar el desplegable de especies
         String[] species = {"Perro", "Gato", "Ave", "Roedor", "Otro"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, species);
-        dropdownSpecies.setAdapter(adapter);
+        dropdownSpecies.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, species));
 
-        dropdownGender = findViewById(R.id.dropdownGender);
-        String[] genders = {"Macho", "Hembra"};
-        dropdownGender.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, genders));
-
+        // Abrir galería
         imgSelectPhoto.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
             startActivityForResult(intent, 100);
@@ -89,6 +95,11 @@ public class AddPetActivity extends AppCompatActivity {
         String age = etAge.getText().toString().trim();
         String weight = etWeight.getText().toString().trim();
 
+        String gender = "Macho";
+        if (radioGroupGender.getCheckedRadioButtonId() == R.id.radioHembra) {
+            gender = "Hembra";
+        }
+
         if (name.isEmpty() || species.isEmpty()) {
             Toast.makeText(this, "El nombre y la especie son obligatorios", Toast.LENGTH_SHORT).show();
             return;
@@ -104,56 +115,63 @@ public class AddPetActivity extends AppCompatActivity {
 
         String userId = auth.getCurrentUser().getUid();
 
+        // Hacemos la variable final para usarla dentro del callback
+        final String finalGender = gender;
+
         if (imageUri == null) {
-            savePetToFirestore(userId, name, species, breed, age, weight, null);
+            savePetToFirestore(userId, name, species, breed, age, weight, finalGender, null);
         } else {
-            Map<String, String> config = new HashMap<>();
-            config.put("cloud_name", "vk7mv8tn");
-            config.put("api_key", "491717381912541");
-            config.put("api_secret", "6QofK0BkjCPw_55mmH-ajex1sps");
-            MediaManager.init(this, config);
+            try {
+                Map<String, String> config = new HashMap<>();
+                config.put("cloud_name", CLOUD_NAME);
+                config.put("api_key", API_KEY);
+                MediaManager.init(this, config);
+            } catch (IllegalStateException e) { }
 
             File file = new File(getRealPathFromURI(imageUri));
 
             MediaManager.get().upload(file.getAbsolutePath())
-                    .unsigned("TU_UPLOAD_PRESET") // REEMPLAZA POR EL NOMBRE DE TU PRESET
+                    .unsigned(UPLOAD_PRESET)
                     .callback(new UploadCallback() {
                         @Override
                         public void onStart(String requestId) {}
-
                         @Override
                         public void onProgress(String requestId, long bytes, long totalBytes) {}
-
                         @Override
                         public void onSuccess(String requestId, Map resultData) {
                             String imageUrl = (String) resultData.get("secure_url");
-                            savePetToFirestore(userId, name, species, breed, age, weight, imageUrl);
+                            savePetToFirestore(userId, name, species, breed, age, weight, finalGender, imageUrl);
                         }
-
                         @Override
                         public void onError(String requestId, ErrorInfo error) {
                             Toast.makeText(AddPetActivity.this, "Error al subir foto: " + error.getDescription(), Toast.LENGTH_LONG).show();
                             progressBar.setVisibility(View.GONE);
                             btnSave.setEnabled(true);
                         }
-
                         @Override
                         public void onReschedule(String requestId, ErrorInfo error) {}
                     }).dispatch();
         }
     }
 
-    private void savePetToFirestore(String userId, String name, String species, String breed, String age, String weight, String photoUrl) {
-        String gender = dropdownGender.getText().toString().trim();
+    private void savePetToFirestore(String userId, String name, String species, String breed, String age, String weight, String gender, String photoUrl) {
         PetModel newPet = new PetModel(name, species, breed, age, weight, "", gender);
+        newPet.setPhotoUrl(photoUrl);
 
-        newPet.setPhotoUrl(photoUrl); // Guardamos la URL de la foto
+        // AQUI CAPTURAMOS Y GUARDAMOS LA ENERGÍA
+        int energyLevel = (int) ratingEnergy.getRating();
+        newPet.setEnergyLevel(energyLevel);
 
         db.collection("usuarios").document(userId)
                 .collection("mascotas")
                 .add(newPet)
                 .addOnSuccessListener(documentReference -> {
                     documentReference.update("id", documentReference.getId());
+
+                    // Reproducir sonido (Rúbrica de multimedia)
+                    // android.media.MediaPlayer mediaPlayer = android.media.MediaPlayer.create(this, R.raw.success_sound);
+                    // mediaPlayer.start();
+
                     Toast.makeText(this, "¡Mascota guardada con éxito!", Toast.LENGTH_SHORT).show();
                     finish();
                 })

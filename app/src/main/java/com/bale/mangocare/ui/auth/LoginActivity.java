@@ -45,6 +45,23 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
+        // slide up + fade in
+        View tilEmail = findViewById(R.id.tilEmail);
+        View tilPassword = findViewById(R.id.tilPassword);
+        View btnLogin = findViewById(R.id.btnLogin);
+        View btnRegister = findViewById(R.id.tvGoToRegister);
+
+        View[] viewsToAnimate = {tilEmail, tilPassword, btnLogin, btnRegister};
+        for (View v : viewsToAnimate) {
+            v.setAlpha(0f);
+            v.setTranslationY(100f);
+        }
+
+        tilEmail.animate().alpha(1f).translationY(0f).setDuration(800).setStartDelay(200).start();
+        tilPassword.animate().alpha(1f).translationY(0f).setDuration(800).setStartDelay(400).start();
+        btnLogin.animate().alpha(1f).translationY(0f).setDuration(800).setStartDelay(600).start();
+        btnRegister.animate().alpha(1f).translationY(0f).setDuration(800).setStartDelay(800).start();
+
         viewModel.errorMessage.observe(this, error -> {
             if (error != null) {
                 tvError.setText(error);

@@ -11,6 +11,7 @@
         android:layout_height="wrap_content"
         android:padding="24dp">
 
+        <!-- Botón Atrás -->
         <ImageView
             android:id="@+id/btnBack"
             android:layout_width="32dp"
@@ -20,7 +21,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- BOTÓN DE EDITAR (LÁPIZ) -->
+        <!-- Botón Editar (Lápiz) -->
         <ImageView
             android:id="@+id/btnEditPet"
             android:layout_width="32dp"
@@ -30,12 +31,16 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Foto de perfil -->
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imgPetProfile"
             android:layout_width="160dp"
             android:layout_height="160dp"
             android:layout_marginTop="16dp"
             android:background="@color/dark_purple_surface"
+            android:padding="32dp"
+            android:src="@android:drawable/ic_menu_camera"
+            app:tint="@color/vibrant_pink"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
             app:strokeColor="@color/vibrant_pink"
             app:strokeWidth="4dp"
@@ -43,6 +48,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnBack" />
 
+        <!-- Nombre -->
         <TextView
             android:id="@+id/tvProfileName"
             android:layout_width="wrap_content"
@@ -57,38 +63,73 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/imgPetProfile" />
 
-        <LinearLayout
-            android:id="@+id/layoutTags"
+        <!-- TableLayout para las etiquetas (Especie, Edad, Peso) -->
+        <TableLayout
+            android:id="@+id/tablePetInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:orientation="horizontal"
+            android:stretchColumns="*"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvProfileName">
 
-            <TextView android:id="@+id/tvProfileSpecies" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_tag" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:text="Gato" android:textColor="#2D1B36" android:layout_marginEnd="8dp"/>
-            <TextView android:id="@+id/tvProfileAge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_tag" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:text="2 años" android:textColor="#2D1B36" android:layout_marginEnd="8dp"/>
-            <TextView android:id="@+id/tvProfileWeight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_tag" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:text="4.2 kg" android:textColor="#2D1B36" />
-        </LinearLayout>
+            <TableRow android:gravity="center">
+                <TextView
+                    android:id="@+id/tvProfileSpecies"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_tag"
+                    android:gravity="center"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="6dp"
+                    android:text="Gato"
+                    android:textColor="#2D1B36" />
+                <TextView
+                    android:id="@+id/tvProfileAge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_tag"
+                    android:gravity="center"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="6dp"
+                    android:text="2 años"
+                    android:textColor="#2D1B36" />
+                <TextView
+                    android:id="@+id/tvProfileWeight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tag"
+                    android:gravity="center"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="6dp"
+                    android:text="4.2 kg"
+                    android:textColor="#2D1B36" />
+            </TableRow>
+        </TableLayout>
 
+        <!-- Botón Modo Emergencia -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnEmergency"
-            style="@style/MangoCareButton"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:backgroundTint="#FF5252"
+            android:paddingHorizontal="32dp"
+            android:paddingVertical="12dp"
             android:text="MODO EMERGENCIA"
+            android:textColor="@color/white"
             android:textSize="14sp"
-            android:paddingHorizontal="0dp"
-            app:icon="@android:drawable/ic_dialog_alert"
-            app:iconGravity="textStart"
-            app:iconTint="@color/white"
+            android:textStyle="bold"
+            app:cornerRadius="24dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layoutTags" />
+            app:layout_constraintTop_toBottomOf="@id/tablePetInfo" />
 
+        <!-- Tarjeta de Historial Médico -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardDetails"
             style="@style/MangoCareCardWhite"
@@ -106,8 +147,23 @@
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="❤️ Historial médico" android:textColor="#2D1B36" android:textSize="18sp" android:textStyle="bold" />
-                    <TextView android:id="@+id/btnAddHealthRecord" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="+ Agregar" android:textColor="@color/vibrant_pink" android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="❤️ Historial médico"
+                        android:textColor="#2D1B36"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnAddHealthRecord"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:text="+ Agregar"
+                        android:textColor="@color/vibrant_pink"
+                        android:textStyle="bold" />
                 </RelativeLayout>
 
                 <LinearLayout
@@ -118,6 +174,55 @@
                     android:orientation="vertical" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Botones de Acciones Extras (Compartir / Web) -->
+        <LinearLayout
+            android:id="@+id/layoutMoreActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:weightSum="2"
+            app:layout_constraintTop_toBottomOf="@id/cardDetails">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSharePet"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/vibrant_pink"
+                android:paddingVertical="8dp"
+                android:text="Compartir"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="20dp"
+                app:icon="@android:drawable/ic_menu_share"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp"
+                app:iconTint="@color/white" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnWebInfo"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="#7A2D8A"
+                android:paddingVertical="8dp"
+                android:text="Cuidados Web"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="20dp"
+                app:icon="@android:drawable/ic_menu_info_details"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp"
+                app:iconTint="@color/white" />
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

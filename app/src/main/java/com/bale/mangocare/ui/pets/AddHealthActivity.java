@@ -35,15 +35,15 @@ public class AddHealthActivity extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
         auth = FirebaseAuth.getInstance();
 
-        dropdownType = findViewById(R.id.dropdownHealthType);
         etTitle = findViewById(R.id.etHealthTitle);
         etDesc = findViewById(R.id.etHealthDesc);
         btnSave = findViewById(R.id.btnSaveHealth);
         btnDate = findViewById(R.id.btnHealthDate);
         btnTime = findViewById(R.id.btnHealthTime);
+        android.widget.Spinner spinnerType = findViewById(R.id.spinnerHealthType);
 
         String[] types = {"Vacuna", "Medicamento", "Alergia", "Consulta"};
-        dropdownType.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, types));
+        spinnerType.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, types));
 
         Calendar calendar = Calendar.getInstance();
 

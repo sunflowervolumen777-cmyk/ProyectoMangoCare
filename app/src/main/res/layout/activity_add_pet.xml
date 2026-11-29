@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_gradient"
+    android:background="@drawable/bg_magical"
     android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -20,11 +20,12 @@
             android:textColor="@color/text_white"
             android:textSize="26sp"
             android:textStyle="bold"
+            android:fontFamily="serif"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Botón para seleccionar foto -->
+        <!-- Foto -->
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imgSelectPhoto"
             android:layout_width="120dp"
@@ -42,25 +43,22 @@
         <!-- Nombre -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPetName"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/MangoCareInput"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            app:boxStrokeColor="@color/vibrant_pink"
-            app:hintTextColor="@color/vibrant_pink"
+            android:hint="Nombre de la mascota"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/imgSelectPhoto">
-
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPetName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Nombre de la mascota"
                 android:textColor="@color/text_white" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Especie (Perro/Gato) -->
+        <!-- Especie -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPetSpecies"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
@@ -81,56 +79,79 @@
                 android:textColor="@color/text_white" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Género -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilPetGender"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        <!-- RadioButtons para el Género -->
+        <RadioGroup
+            android:id="@+id/radioGroupGender"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:boxStrokeColor="@color/vibrant_pink"
-            app:hintTextColor="@color/vibrant_pink"
+            android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilPetSpecies">
-            <AutoCompleteTextView
-                android:id="@+id/dropdownGender"
-                android:layout_width="match_parent"
+            <RadioButton
+                android:id="@+id/radioMacho"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:hint="Género"
-                android:inputType="none"
-                android:textColor="@color/text_white" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:text="Macho"
+                android:textColor="@color/text_white"
+                android:buttonTint="@color/vibrant_pink" />
+            <RadioButton
+                android:id="@+id/radioHembra"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="Hembra"
+                android:textColor="@color/text_white"
+                android:buttonTint="@color/vibrant_pink" />
+        </RadioGroup>
+
+        <!-- RatingBar (Energía) -->
+        <TextView
+            android:id="@+id/tvEnergyLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Nivel de Energía:"
+            android:textColor="@color/text_white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/radioGroupGender" />
+        <RatingBar
+            android:id="@+id/ratingEnergy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:numStars="5"
+            android:stepSize="1"
+            android:progressTint="@color/vibrant_pink"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvEnergyLabel"/>
 
         <!-- Raza -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPetBreed"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/MangoCareInput"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:boxStrokeColor="@color/vibrant_pink"
-            app:hintTextColor="@color/vibrant_pink"
+            android:hint="Raza"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilPetSpecies">
+            app:layout_constraintTop_toBottomOf="@id/ratingEnergy">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPetBreed"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Raza"
                 android:textColor="@color/text_white" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Edad -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPetAge"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/MangoCareInput"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:boxStrokeColor="@color/vibrant_pink"
-            app:hintTextColor="@color/vibrant_pink"
+            android:hint="Edad (ej. 2 años)"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilPetBreed">
@@ -138,20 +159,17 @@
                 android:id="@+id/etPetAge"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Edad (ej. 2 años)"
-                android:inputType="text"
                 android:textColor="@color/text_white" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Peso -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPetWeight"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/MangoCareInput"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:boxStrokeColor="@color/vibrant_pink"
-            app:hintTextColor="@color/vibrant_pink"
+            android:hint="Peso (kg)"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilPetAge">
@@ -159,21 +177,17 @@
                 android:id="@+id/etPetWeight"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Peso (kg)"
                 android:inputType="numberDecimal"
                 android:textColor="@color/text_white" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Botón Guardar -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSavePet"
+            style="@style/MangoCareButton"
             android:layout_width="0dp"
             android:layout_height="56dp"
-            android:layout_marginTop="32dp"
-            android:backgroundTint="@color/vibrant_pink"
+            android:layout_marginTop="24dp"
             android:text="Guardar Mascota"
-            android:textSize="16sp"
-            app:cornerRadius="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilPetWeight" />

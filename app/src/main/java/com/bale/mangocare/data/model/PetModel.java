@@ -13,6 +13,7 @@ public class PetModel implements Serializable {
     private String descripcion;
     private String photoUrl;
     private String gender;
+    private int energyLevel;
 
     public PetModel() {}
 
@@ -55,4 +56,6 @@ public class PetModel implements Serializable {
 
     public String getGender() { return gender; }
     public void setGender(String gender) { this.gender = gender; }
+    public int getEnergyLevel() { return energyLevel; }
+    public void setEnergyLevel(int energyLevel) { this.energyLevel = energyLevel; }
 }
