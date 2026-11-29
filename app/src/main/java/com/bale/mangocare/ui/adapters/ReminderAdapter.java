@@ -33,14 +33,12 @@ public class ReminderAdapter extends RecyclerView.Adapter<ReminderAdapter.Remind
     public void onBindViewHolder(@NonNull ReminderViewHolder holder, int position) {
         ReminderModel reminder = reminderList.get(position);
 
-        // Validamos que los datos no vengan vacíos
         String title = reminder.getTitle() != null ? reminder.getTitle() : "Sin Título";
         String petName = reminder.getPetName() != null ? reminder.getPetName() : "Mascota";
         String time = reminder.getTime() != null ? reminder.getTime() : "--:--";
         String type = reminder.getType() != null ? reminder.getType() : "Tipo";
 
         holder.tvTitle.setText(title);
-        // Mostramos: "Mango • 08:00 (Alimentación)"
         holder.tvDetails.setText(petName + " • " + time + " (" + type + ")");
 
         holder.cbDone.setChecked(reminder.isCompleted());

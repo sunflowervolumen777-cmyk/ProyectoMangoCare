@@ -8,7 +8,6 @@ public class AuthRepository {
     private final FirebaseAuth mAuth;
     private final FirebaseFirestore db;
 
-    // Interfaz para comunicar el resultado de la operación
     public interface AuthCallback {
         void onSuccess();
         void onFailure(String error);
@@ -37,7 +36,6 @@ public class AuthRepository {
                         String uid = mAuth.getCurrentUser().getUid();
                         user.setUid(uid);
 
-                        // Guardar en Firestore
                         db.collection("usuarios").document(uid).set(user)
                                 .addOnSuccessListener(aVoid -> callback.onSuccess())
                                 .addOnFailureListener(e -> callback.onFailure(e.getMessage()));

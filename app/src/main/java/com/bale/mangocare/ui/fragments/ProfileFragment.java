@@ -45,7 +45,7 @@ public class ProfileFragment extends Fragment {
 
         cargarDatosUsuario();
 
-        // 1. Evento para ir a la pestaña de Mis Mascotas
+        // 1. evento para ir a la pestaña de mis mascotas
         view.findViewById(R.id.layoutMyPets).setOnClickListener(v -> {
             if (getActivity() instanceof MainActivity) {
                 BottomNavigationView bottomNav = getActivity().findViewById(R.id.bottomNavigation);
@@ -53,13 +53,13 @@ public class ProfileFragment extends Fragment {
             }
         });
 
-        // 2. Evento para abrir Editar Perfil
+        // 2. evento para abrir editar perfil
         view.findViewById(R.id.layoutEditProfile).setOnClickListener(v -> {
             Intent intent = new Intent(getActivity(), EditProfileActivity.class);
             startActivity(intent);
         });
 
-        // 3. Eventos de relleno para Notificaciones y Privacidad
+        // 3. eventos de relleno para notificaciones y privacidad
         view.findViewById(R.id.layoutNotifications).setOnClickListener(v ->
                 Toast.makeText(getContext(), "Ajustes de notificaciones", Toast.LENGTH_SHORT).show()
         );
@@ -68,12 +68,10 @@ public class ProfileFragment extends Fragment {
                 Toast.makeText(getContext(), "Políticas de privacidad", Toast.LENGTH_SHORT).show()
         );
 
-        // 4. Cerrar Sesión
         btnLogout.setOnClickListener(v -> {
             auth.signOut();
             Toast.makeText(getContext(), "Sesión cerrada", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(getActivity(), LoginActivity.class);
-            // Estos flags son vitales: limpian todo el historial de pantallas
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
         });
@@ -81,7 +79,6 @@ public class ProfileFragment extends Fragment {
         return view;
     }
 
-    // Recargamos los datos cada vez que volvemos de "Editar Perfil"
     @Override
     public void onResume() {
         super.onResume();
@@ -100,11 +97,10 @@ public class ProfileFragment extends Fragment {
                             tvName.setText(user.getNombre());
                             tvEmail.setText(user.getEmail());
 
-                            // Cargar la foto de perfil
                             ShapeableImageView imgAvatar = getView().findViewById(R.id.imgUserAvatar);
                             if (user.getFotoPerfilUrl() != null && !user.getFotoPerfilUrl().isEmpty()) {
                                 Glide.with(this).load(user.getFotoPerfilUrl()).into(imgAvatar);
-                                imgAvatar.setPadding(0, 0, 0, 0); // Quitamos el padding si hay foto real
+                                imgAvatar.setPadding(0, 0, 0, 0);
                                 imgAvatar.clearColorFilter();
                             }
                         }

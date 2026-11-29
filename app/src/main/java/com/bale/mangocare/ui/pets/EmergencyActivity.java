@@ -46,7 +46,6 @@ public class EmergencyActivity extends AppCompatActivity {
             MaterialButton btnCallVet = findViewById(R.id.btnCallVet);
             MaterialButton btnImportantInfo = findViewById(R.id.btnImportantInfo);
 
-            // --- LOGICA DEL GÉNERO Y NOMBRE ---
             String simbolo = "";
             if ("Hembra".equals(pet.getGender())) simbolo = " ♀";
             else if ("Macho".equals(pet.getGender())) simbolo = " ♂";
@@ -56,33 +55,27 @@ public class EmergencyActivity extends AppCompatActivity {
             tvAge.setText("Edad: " + (pet.getEdad().isEmpty() ? "N/A" : pet.getEdad()));
             tvWeight.setText("Peso: " + (pet.getPeso().isEmpty() ? "N/A" : pet.getPeso()) + " kg");
 
-            // --- LOGICA DE LA FOTO ---
             if (pet.getPhotoUrl() != null && !pet.getPhotoUrl().isEmpty()) {
                 Glide.with(this).load(pet.getPhotoUrl()).into(imgPhoto);
             } else {
-                // Si no hay foto, mostramos un icono por defecto para que no se vea vacío
                 imgPhoto.setImageResource(android.R.drawable.ic_menu_camera);
                 imgPhoto.setColorFilter(getResources().getColor(R.color.vibrant_pink));
             }
 
             btnBack.setOnClickListener(v -> finish());
 
-            // Buscar Alergias y Medicamentos
             buscarInformacionMedica(pet.getId(), tvAllergies, tvMeds);
 
-            // Botón de llamar al veterinario (Usaremos un número de prueba)
             btnCallVet.setOnClickListener(v -> {
                 Intent intent = new Intent(Intent.ACTION_DIAL);
                 intent.setData(Uri.parse("tel:+56912345678"));
                 startActivity(intent);
             });
 
-            // Botón de Información Importante
             btnImportantInfo.setOnClickListener(v -> {
                 buscarTelefonoDuenoYMostrar();
             });
 
-            // Abrir Google Maps con las clínicas
             findViewById(R.id.cardClinic1).setOnClickListener(v -> abrirMapa());
             findViewById(R.id.cardClinic2).setOnClickListener(v -> abrirMapa());
         }

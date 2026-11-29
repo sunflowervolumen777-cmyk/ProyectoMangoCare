@@ -14,10 +14,8 @@ public class PetModel implements Serializable {
     private String photoUrl;
     private String gender;
 
-    // Constructor vacío requerido por Firebase
     public PetModel() {}
 
-    // Constructor con todos los campos
     public PetModel(String nombre, String especie, String raza, String edad, String peso, String descripcion, String gender) {
         this.nombre = nombre;
         this.especie = especie;
@@ -28,8 +26,7 @@ public class PetModel implements Serializable {
         this.gender = gender;
     }
 
-    // --- GETTERS Y SETTERS ---
-
+    // getters y setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 
@@ -41,7 +38,6 @@ public class PetModel implements Serializable {
 
     public String getEspecie() { return especie; }
     public void setEspecie(String especie) { this.especie = especie; }
-
     public String getRaza() { return raza; }
     public void setRaza(String raza) { this.raza = raza; }
 

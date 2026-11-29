@@ -46,7 +46,6 @@ public class PetsFragment extends Fragment {
         adapter = new PetAdapter(petList);
         recyclerView.setAdapter(adapter);
 
-        // Botón flotante para agregar
         view.findViewById(R.id.fabAddPet).setOnClickListener(v -> {
             Intent intent = new Intent(getActivity(), AddPetActivity.class);
             startActivity(intent);
@@ -55,7 +54,6 @@ public class PetsFragment extends Fragment {
         return view;
     }
 
-    // Usamos onResume para que la lista se actualice cada vez que volvemos de agregar una mascota
     @Override
     public void onResume() {
         super.onResume();
@@ -70,12 +68,12 @@ public class PetsFragment extends Fragment {
                 .get(Source.SERVER)
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
-                        petList.clear(); // Limpiamos la lista antes de volver a cargar
+                        petList.clear();
                         for (QueryDocumentSnapshot document : task.getResult()) {
                             PetModel pet = document.toObject(PetModel.class);
                             petList.add(pet);
                         }
-                        adapter.notifyDataSetChanged(); // Avisamos al adaptador que los datos cambiaron
+                        adapter.notifyDataSetChanged();
 
                         if (petList.isEmpty()) {
                             Toast.makeText(getContext(), "Aún no tienes mascotas registradas", Toast.LENGTH_SHORT).show();

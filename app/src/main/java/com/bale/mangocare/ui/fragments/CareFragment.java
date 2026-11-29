@@ -61,7 +61,6 @@ public class CareFragment extends Fragment {
         if (auth.getCurrentUser() == null) return;
         String userId = auth.getCurrentUser().getUid();
 
-        // Usamos Source.SERVER para forzar a que traiga los últimos datos guardados
         db.collection("usuarios").document(userId).collection("recordatorios")
                 .get(Source.SERVER)
                 .addOnSuccessListener(queryDocumentSnapshots -> {

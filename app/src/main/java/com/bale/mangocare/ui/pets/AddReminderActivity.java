@@ -73,7 +73,6 @@ public class AddReminderActivity extends AppCompatActivity {
                     ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, petNames);
                     dropdownPet.setAdapter(adapter);
 
-                    // Cuando el usuario hace clic en el desplegable, guardamos el ID y Nombre
                     dropdownPet.setOnItemClickListener((parent, view, position, id) -> {
                         selectedPetId = petList.get(position).getId();
                         selectedPetName = petList.get(position).getNombre();
@@ -105,7 +104,6 @@ public class AddReminderActivity extends AppCompatActivity {
         String type = dropdownType.getText().toString().trim();
         String title = etTitle.getText().toString().trim();
 
-        // Validaciones estrictas
         if (selectedPetId.isEmpty()) {
             Toast.makeText(this, "Debes seleccionar una mascota de la lista", Toast.LENGTH_SHORT).show();
             return;

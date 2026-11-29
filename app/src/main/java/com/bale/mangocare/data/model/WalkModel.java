@@ -5,8 +5,8 @@ public class WalkModel {
     private String petId;
     private String petName;
     private String date;
-    private long durationSeconds; // Duración en segundos
-    private double distanceMeters; // Distancia en metros
+    private long durationSeconds;
+    private double distanceMeters;
 
     public WalkModel() {}
 
@@ -18,7 +18,7 @@ public class WalkModel {
         this.distanceMeters = distanceMeters;
     }
 
-    // Getters y Setters
+    // getters y setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
     public String getPetId() { return petId; }

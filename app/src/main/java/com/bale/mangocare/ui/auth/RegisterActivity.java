@@ -25,7 +25,6 @@ public class RegisterActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
-        // Vincular vistas
         etName = findViewById(R.id.etName);
         etEmail = findViewById(R.id.etRegEmail);
         etPhone = findViewById(R.id.etPhone);
@@ -33,7 +32,6 @@ public class RegisterActivity extends AppCompatActivity {
         btnRegister = findViewById(R.id.btnRegister);
         btnGoToLogin = findViewById(R.id.tvGoToLogin); // <-- Ya no dará error
 
-        // Observadores
         viewModel.isLoading.observe(this, isLoading -> {
             if (isLoading) {
                 btnRegister.setEnabled(false);
@@ -60,7 +58,6 @@ public class RegisterActivity extends AppCompatActivity {
             }
         });
 
-        // Eventos de clic
         btnRegister.setOnClickListener(v -> {
             String nombre = etName.getText().toString().trim();
             String email = etEmail.getText().toString().trim();
@@ -70,7 +67,6 @@ public class RegisterActivity extends AppCompatActivity {
             viewModel.register(nombre, email, telefono, pass);
         });
 
-        // Al tocar el texto, cierra esta pantalla y vuelve al Login
         btnGoToLogin.setOnClickListener(v -> {
             finish();
         });

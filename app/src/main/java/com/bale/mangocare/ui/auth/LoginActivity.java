@@ -27,17 +27,14 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Inicializar ViewModel
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
-        // Vincular vistas
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
         tvError = findViewById(R.id.tvError);
         tvGoToRegister = findViewById(R.id.tvGoToRegister);
 
-        // Observar estados del ViewModel
         viewModel.isLoading.observe(this, isLoading -> {
             if (isLoading) {
                 btnLogin.setEnabled(false);
@@ -56,7 +53,6 @@ public class LoginActivity extends AppCompatActivity {
 
         viewModel.isSuccess.observe(this, isSuccess -> {
             if (isSuccess) {
-                // Ahora llamamos a MainActivity
                 Intent intent = new Intent(LoginActivity.this, MainActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
@@ -64,7 +60,6 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-        // Eventos de clic
         btnLogin.setOnClickListener(v -> {
             tvError.setText("");
             String email = etEmail.getText().toString().trim();

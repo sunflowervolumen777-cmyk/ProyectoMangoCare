@@ -60,7 +60,6 @@ public class AuthViewModel extends ViewModel {
                 isLoading.setValue(false);
                 errorMessage.setValue(error);
             }
-            // Método para limpiar los estados cuando se cierra sesión
             public void resetState() {
                 isSuccess.setValue(false);
                 errorMessage.setValue(null);

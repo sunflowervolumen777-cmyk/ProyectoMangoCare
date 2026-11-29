@@ -36,20 +36,16 @@ public class PetAdapter extends RecyclerView.Adapter<PetAdapter.PetViewHolder> {
     public void onBindViewHolder(@NonNull PetViewHolder holder, int position) {
         PetModel pet = petList.get(position);
 
-        // Mostramos el nombre
         holder.tvName.setText(pet.getNombre());
 
-        // Cargamos la foto de la mascota con Glide
         if (pet.getPhotoUrl() != null && !pet.getPhotoUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())
                     .load(pet.getPhotoUrl())
                     .into(holder.imgPet);
         } else {
-            // Si no tiene foto, mostramos un ícono por defecto
             holder.imgPet.setImageResource(android.R.drawable.ic_menu_camera);
         }
 
-        // Evento para abrir el perfil al tocar la tarjeta
         holder.itemView.setOnClickListener(v -> {
             Context context = v.getContext();
             Intent intent = new Intent(context, PetProfileActivity.class);
@@ -64,7 +60,6 @@ public class PetAdapter extends RecyclerView.Adapter<PetAdapter.PetViewHolder> {
     }
 
     public static class PetViewHolder extends RecyclerView.ViewHolder {
-        // Solo mantenemos el nombre y la imagen
         TextView tvName;
         ShapeableImageView imgPet;
 

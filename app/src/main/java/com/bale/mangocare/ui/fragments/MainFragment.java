@@ -29,7 +29,6 @@ public class MainFragment extends Fragment {
         auth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
 
-        // Vinculamos las vistas con los IDs del XML
         tvGreeting = view.findViewById(R.id.tvGreeting);
         tvPendingCareCount = view.findViewById(R.id.tvPendingCareCount);
         tvPendingMedsCount = view.findViewById(R.id.tvPendingMedsCount);
@@ -41,7 +40,6 @@ public class MainFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        // Se ejecuta cada vez que el usuario vuelve a esta pantalla
         cargarNombreUsuario();
         cargarEstadisticas();
     }
@@ -55,7 +53,6 @@ public class MainFragment extends Fragment {
                     if (documentSnapshot.exists()) {
                         UserModel user = documentSnapshot.toObject(UserModel.class);
                         if (user != null && user.getNombre() != null) {
-                            // Extraemos solo el primer nombre (ej. "Valentina Andrea" -> "Valentina")
                             String[] partesNombre = user.getNombre().split(" ");
                             String primerNombre = partesNombre[0];
 
@@ -69,7 +66,6 @@ public class MainFragment extends Fragment {
         if (auth.getCurrentUser() == null) return;
         String userId = auth.getCurrentUser().getUid();
 
-        // 1. Cargar Recordatorios (Cuidados y Medicamentos)
         db.collection("usuarios").document(userId).collection("recordatorios").get(Source.SERVER)
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     int pendientesTotales = 0;

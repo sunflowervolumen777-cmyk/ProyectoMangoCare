@@ -22,7 +22,7 @@ public class AddHealthActivity extends AppCompatActivity {
     private MaterialButton btnSave, btnDate, btnTime;
     private String petId;
     private String selectedDate = "";
-    private String selectedTime = ""; // <-- Nueva variable
+    private String selectedTime = "";
     private FirebaseFirestore db;
     private FirebaseAuth auth;
 
@@ -40,14 +40,13 @@ public class AddHealthActivity extends AppCompatActivity {
         etDesc = findViewById(R.id.etHealthDesc);
         btnSave = findViewById(R.id.btnSaveHealth);
         btnDate = findViewById(R.id.btnHealthDate);
-        btnTime = findViewById(R.id.btnHealthTime); // <-- Vincular botón hora
+        btnTime = findViewById(R.id.btnHealthTime);
 
         String[] types = {"Vacuna", "Medicamento", "Alergia", "Consulta"};
         dropdownType.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, types));
 
         Calendar calendar = Calendar.getInstance();
 
-        // Selector de Fecha
         btnDate.setOnClickListener(v -> {
             DatePickerDialog datePicker = new DatePickerDialog(this, (view, year, month, dayOfMonth) -> {
                 selectedDate = dayOfMonth + "/" + (month + 1) + "/" + year;
@@ -56,7 +55,6 @@ public class AddHealthActivity extends AppCompatActivity {
             datePicker.show();
         });
 
-        // Selector de Hora
         btnTime.setOnClickListener(v -> {
             TimePickerDialog timePicker = new TimePickerDialog(this, (view, hourOfDay, minute) -> {
                 selectedTime = String.format("%02d:%02d", hourOfDay, minute);
@@ -85,7 +83,6 @@ public class AddHealthActivity extends AppCompatActivity {
 
         String userId = auth.getCurrentUser().getUid();
 
-        // Agregamos la hora al modelo
         HealthModel record = new HealthModel(type, title, desc, selectedDate, selectedTime);
 
         db.collection("usuarios").document(userId)

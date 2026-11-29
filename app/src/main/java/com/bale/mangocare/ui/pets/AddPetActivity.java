@@ -48,7 +48,6 @@ public class AddPetActivity extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
         auth = FirebaseAuth.getInstance();
 
-        // Vincular vistas
         etName = findViewById(R.id.etPetName);
         etBreed = findViewById(R.id.etPetBreed);
         etAge = findViewById(R.id.etPetAge);
@@ -58,7 +57,6 @@ public class AddPetActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBarPet);
         imgSelectPhoto = findViewById(R.id.imgSelectPhoto); // Asegúrate de tener esta imagen en tu XML
 
-        // Configurar el desplegable de especies
         String[] species = {"Perro", "Gato", "Ave", "Roedor", "Otro"};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, species);
         dropdownSpecies.setAdapter(adapter);
@@ -67,7 +65,6 @@ public class AddPetActivity extends AppCompatActivity {
         String[] genders = {"Macho", "Hembra"};
         dropdownGender.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, genders));
 
-        // Abrir galería al tocar la foto
         imgSelectPhoto.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
             startActivityForResult(intent, 100);
@@ -76,7 +73,6 @@ public class AddPetActivity extends AppCompatActivity {
         btnSave.setOnClickListener(v -> savePet());
     }
 
-    // Capturar la foto elegida de la galería
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -109,21 +105,16 @@ public class AddPetActivity extends AppCompatActivity {
         String userId = auth.getCurrentUser().getUid();
 
         if (imageUri == null) {
-            // Si no hay foto, guardamos directo
             savePetToFirestore(userId, name, species, breed, age, weight, null);
         } else {
-            // Subir a Cloudinary
-            // 1. Configurar Cloudinary (REEMPLAZA ESTOS DATOS CON LOS TUYOS)
             Map<String, String> config = new HashMap<>();
-            config.put("cloud_name", "vk7mv8tn"); // El que vimos en tu captura
+            config.put("cloud_name", "vk7mv8tn");
             config.put("api_key", "491717381912541");
             config.put("api_secret", "6QofK0BkjCPw_55mmH-ajex1sps");
             MediaManager.init(this, config);
 
-            // 2. Obtener la ruta real del archivo
             File file = new File(getRealPathFromURI(imageUri));
 
-            // 3. Subir
             MediaManager.get().upload(file.getAbsolutePath())
                     .unsigned("TU_UPLOAD_PRESET") // REEMPLAZA POR EL NOMBRE DE TU PRESET
                     .callback(new UploadCallback() {
@@ -135,7 +126,6 @@ public class AddPetActivity extends AppCompatActivity {
 
                         @Override
                         public void onSuccess(String requestId, Map resultData) {
-                            // Obtenemos la URL de la foto
                             String imageUrl = (String) resultData.get("secure_url");
                             savePetToFirestore(userId, name, species, breed, age, weight, imageUrl);
                         }
@@ -154,7 +144,6 @@ public class AddPetActivity extends AppCompatActivity {
     }
 
     private void savePetToFirestore(String userId, String name, String species, String breed, String age, String weight, String photoUrl) {
-        // Agregamos el género al constructor
         String gender = dropdownGender.getText().toString().trim();
         PetModel newPet = new PetModel(name, species, breed, age, weight, "", gender);
 

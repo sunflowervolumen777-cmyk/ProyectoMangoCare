@@ -12,7 +12,6 @@ public class ReminderModel implements Serializable {
     private String type;
     private boolean completed;
 
-    // Constructor vacío REQUERIDO por Firebase
     public ReminderModel() {}
 
     public ReminderModel(String petId, String petName, String title, String date, String time, String type) {
@@ -25,6 +24,7 @@ public class ReminderModel implements Serializable {
         this.completed = false;
     }
 
+    // getters y setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
     public String getPetId() { return petId; }

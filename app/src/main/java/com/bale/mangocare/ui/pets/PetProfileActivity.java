@@ -37,7 +37,7 @@ public class PetProfileActivity extends AppCompatActivity {
     private FirebaseFirestore db;
     private FirebaseAuth auth;
     private ShapeableImageView imgPetProfile;
-    private String petIdString; // Para saber a quién actualizar
+    private String petIdString;
 
     private Uri newImageUri;
 
@@ -71,19 +71,16 @@ public class PetProfileActivity extends AppCompatActivity {
             imgPetProfile = findViewById(R.id.imgPetProfile);
             layoutHealthRecords = findViewById(R.id.layoutHealthRecords);
 
-            // EVENTO PARA EDITAR LA MASCOTA
             btnEditPet.setOnClickListener(v -> {
                 Intent intent = new Intent(PetProfileActivity.this, EditPetActivity.class);
                 intent.putExtra("pet_data", pet);
                 startActivity(intent);
             });
 
-            // Cargar foto
             if (pet.getPhotoUrl() != null && !pet.getPhotoUrl().isEmpty()) {
                 Glide.with(this).load(pet.getPhotoUrl()).into(imgPetProfile);
             }
 
-            // --- EVENTOS DE CLIC ---
             btnBack.setOnClickListener(v -> finish());
 
             btnAddHealthRecord.setOnClickListener(v -> {
@@ -111,10 +108,9 @@ public class PetProfileActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         loadHealthSummary();
-        refreshPetData(); // <-- Recarga los datos al volver de editar
+        refreshPetData();
     }
 
-    // Actualiza los textos dinámicamente
     private void refreshPetData() {
         if (auth.getCurrentUser() == null || petIdString == null) return;
         String userId = auth.getCurrentUser().getUid();
@@ -129,7 +125,6 @@ public class PetProfileActivity extends AppCompatActivity {
                         TextView tvAge = findViewById(R.id.tvProfileAge);
                         TextView tvWeight = findViewById(R.id.tvProfileWeight);
 
-                        // Lógica del género
                         String simbolo = "";
                         if ("Hembra".equals(pet.getGender())) simbolo = " ♀";
                         else if ("Macho".equals(pet.getGender())) simbolo = " ♂";
@@ -178,7 +173,6 @@ public class PetProfileActivity extends AppCompatActivity {
                             tvTitle.setText(title);
                             tvDesc.setText(desc == null || desc.isEmpty() ? "Sin detalles" : desc);
 
-                            // Mostramos Fecha y Hora (con un espacio en medio)
                             if (date != null && time != null) {
                                 tvStatus.setText(date + " " + time);
                             } else if (date != null) {
