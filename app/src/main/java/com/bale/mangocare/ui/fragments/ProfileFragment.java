@@ -9,9 +9,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
+import com.bale.mangocare.data.local.DatabaseHelper;
+import com.bale.mangocare.data.model.PetModel;
+import com.bale.mangocare.data.model.WalkModel;
 import com.bale.mangocare.ui.main.EditProfileActivity;
+import com.bale.mangocare.ui.pets.EmergencyActivity;
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
@@ -23,6 +28,8 @@ import com.bale.mangocare.data.model.UserModel;
 import com.bale.mangocare.ui.auth.LoginActivity;
 import com.bale.mangocare.ui.main.MainActivity;
 import com.google.firebase.firestore.Source;
+
+import java.util.List;
 
 public class ProfileFragment extends Fragment {
 
@@ -45,7 +52,7 @@ public class ProfileFragment extends Fragment {
 
         cargarDatosUsuario();
 
-        // 1. evento para ir a la pestaña de mis mascotas
+        // 1. Ir a la pestaña de Mis mascotas
         view.findViewById(R.id.layoutMyPets).setOnClickListener(v -> {
             if (getActivity() instanceof MainActivity) {
                 BottomNavigationView bottomNav = getActivity().findViewById(R.id.bottomNavigation);
@@ -53,20 +60,17 @@ public class ProfileFragment extends Fragment {
             }
         });
 
-        // 2. evento para abrir editar perfil
+        // 2. Abrir Editar perfil
         view.findViewById(R.id.layoutEditProfile).setOnClickListener(v -> {
             Intent intent = new Intent(getActivity(), EditProfileActivity.class);
             startActivity(intent);
         });
 
-        // 3. eventos de relleno para notificaciones y privacidad
-        view.findViewById(R.id.layoutNotifications).setOnClickListener(v ->
-                Toast.makeText(getContext(), "Ajustes de notificaciones", Toast.LENGTH_SHORT).show()
-        );
+        // 3. Acceso rápido a Modo Emergencia 24/7 (abre EmergencyActivity con la mascota principal)
+        view.findViewById(R.id.layoutNotifications).setOnClickListener(v -> abrirModoEmergencia());
 
-        view.findViewById(R.id.layoutPrivacy).setOnClickListener(v ->
-                Toast.makeText(getContext(), "Políticas de privacidad", Toast.LENGTH_SHORT).show()
-        );
+        // 4. Consulta asíncrona en segundo plano (Thread) a SQLite local
+        view.findViewById(R.id.layoutPrivacy).setOnClickListener(v -> verificarRespaldoLocal());
 
         btnLogout.setOnClickListener(v -> {
             auth.signOut();
@@ -77,6 +81,49 @@ public class ProfileFragment extends Fragment {
         });
 
         return view;
+    }
+
+    private void abrirModoEmergencia() {
+        if (auth.getCurrentUser() == null || getContext() == null) return;
+        String userId = auth.getCurrentUser().getUid();
+
+        db.collection("usuarios").document(userId).collection("mascotas").limit(1).get()
+                .addOnSuccessListener(snapshots -> {
+                    Intent intent = new Intent(getActivity(), EmergencyActivity.class);
+                    if (!snapshots.isEmpty()) {
+                        PetModel pet = snapshots.getDocuments().get(0).toObject(PetModel.class);
+                        if (pet != null && pet.getId() == null) {
+                            pet.setId(snapshots.getDocuments().get(0).getId());
+                        }
+                        intent.putExtra("pet_data", pet);
+                    }
+                    startActivity(intent);
+                })
+                .addOnFailureListener(e -> {
+                    // Incluso sin internet permite abrir la pantalla de emergencia
+                    startActivity(new Intent(getActivity(), EmergencyActivity.class));
+                });
+    }
+
+    private void verificarRespaldoLocal() {
+        if (getContext() == null) return;
+
+        // Hilo en segundo plano para consultar SQLite sin bloquear la interfaz
+        new Thread(() -> {
+            DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
+            List<WalkModel> paseosLocales = dbHelper.obtenerTodosLosPaseos();
+            int total = paseosLocales != null ? paseosLocales.size() : 0;
+
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> {
+                    new AlertDialog.Builder(requireContext())
+                            .setTitle("Base de datos local (SQLite)")
+                            .setMessage("Registros almacenados en el dispositivo: " + total + " paseo(s).\n\nEstos datos permanecen disponibles incluso sin conexión a Internet.")
+                            .setPositiveButton("Entendido", null)
+                            .show();
+                });
+            }
+        }).start();
     }
 
     @Override
@@ -91,7 +138,7 @@ public class ProfileFragment extends Fragment {
 
         db.collection("usuarios").document(userId).get(Source.SERVER)
                 .addOnSuccessListener(documentSnapshot -> {
-                    if (documentSnapshot.exists()) {
+                    if (documentSnapshot.exists() && getView() != null) {
                         UserModel user = documentSnapshot.toObject(UserModel.class);
                         if (user != null) {
                             tvName.setText(user.getNombre());

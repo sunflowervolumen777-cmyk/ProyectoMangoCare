@@ -49,7 +49,11 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation("com.github.bumptech.glide:glide:4.16.0")
     implementation("com.cloudinary:cloudinary-android:3.0.0")
-    
+
+    // Mapa (OpenStreetMap, sin API key) y GPS
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
+    implementation("com.google.android.gms:play-services-location:21.1.0")
+
     // cloudinary
     implementation("com.cloudinary:cloudinary-android:3.1.3")
 

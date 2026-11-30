@@ -8,7 +8,6 @@ import com.bale.mangocare.data.repository.AuthRepository;
 public class AuthViewModel extends ViewModel {
     private final AuthRepository repository;
 
-    // Estados observables
     public MutableLiveData<Boolean> isLoading = new MutableLiveData<>(false);
     public MutableLiveData<String> errorMessage = new MutableLiveData<>(null);
     public MutableLiveData<Boolean> isSuccess = new MutableLiveData<>(false);

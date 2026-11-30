@@ -9,19 +9,18 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="24dp">
+        android:paddingHorizontal="24dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="24dp">
 
-        <!-- Título -->
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
-            android:text="¡Bienvenida de vuelta!"
+            android:text="¡Bienvenido/a de vuelta!"
             android:textColor="@color/text_white"
             android:textSize="26sp"
             android:textStyle="bold"
-            android:fontFamily="serif"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -30,37 +29,78 @@
             android:id="@+id/tvSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:text="Cuida y acompaña\na tus mascotas ♡"
             android:textAlignment="center"
             android:textColor="@color/text_light_purple"
-            android:textSize="16sp"
+            android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
-        <!-- Imagen de Mango (Reemplaza por tu asset) -->
-        <ImageView
-            android:id="@+id/imgPets"
-            android:layout_width="220dp"
-            android:layout_height="220dp"
+        <!-- Retrato circular de Mango -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardLoginAvatar"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
             android:layout_marginTop="20dp"
-            android:src="@drawable/mango2"
+            app:cardBackgroundColor="#24133D"
+            app:cardCornerRadius="90dp"
+            app:cardElevation="10dp"
+            app:strokeColor="@color/vibrant_pink"
+            app:strokeWidth="2dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvSubtitle" />
+            app:layout_constraintTop_toBottomOf="@id/tvSubtitle">
+
+            <ImageView
+                android:id="@+id/imgPets"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/mango2" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:text="✦"
+            android:textColor="@color/soft_peach"
+            android:textSize="22sp"
+            app:layout_constraintBottom_toBottomOf="@id/cardLoginAvatar"
+            app:layout_constraintEnd_toStartOf="@id/cardLoginAvatar"
+            app:layout_constraintTop_toTopOf="@id/cardLoginAvatar" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="♥"
+            android:textColor="@color/vibrant_pink"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="@id/cardLoginAvatar"
+            app:layout_constraintStart_toEndOf="@id/cardLoginAvatar"
+            app:layout_constraintTop_toTopOf="@id/cardLoginAvatar" />
 
         <!-- Inputs -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilEmail"
-            style="@style/MangoCareInput"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="24dp"
             android:hint="Correo electrónico"
+            app:boxBackgroundColor="#201036"
+            app:boxCornerRadiusBottomEnd="18dp"
+            app:boxCornerRadiusBottomStart="18dp"
+            app:boxCornerRadiusTopEnd="18dp"
+            app:boxCornerRadiusTopStart="18dp"
+            app:boxStrokeColor="@color/vibrant_pink"
+            app:hintTextColor="@color/soft_peach"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/imgPets">
+            app:layout_constraintTop_toBottomOf="@id/cardLoginAvatar">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEmail"
@@ -72,12 +112,20 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPassword"
-            style="@style/MangoCareInput"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:hint="Contraseña"
+            app:boxBackgroundColor="#201036"
+            app:boxCornerRadiusBottomEnd="18dp"
+            app:boxCornerRadiusBottomStart="18dp"
+            app:boxCornerRadiusTopEnd="18dp"
+            app:boxCornerRadiusTopStart="18dp"
+            app:boxStrokeColor="@color/vibrant_pink"
+            app:hintTextColor="@color/soft_peach"
             app:passwordToggleEnabled="true"
+            app:passwordToggleTint="@color/text_light_purple"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilEmail">
@@ -94,36 +142,42 @@
             android:id="@+id/tvError"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:textColor="#FF6B6B"
+            android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilPassword" />
 
-        <!-- Botones -->
+        <!-- Botón Iniciar sesión -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogin"
-            style="@style/MangoCareButton"
             android:layout_width="0dp"
             android:layout_height="56dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="18dp"
+            android:backgroundTint="@color/vibrant_pink"
             android:text="Iniciar sesión"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="28dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvError" />
 
+        <!-- Botón Registrarse -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/tvGoToRegister"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
             android:layout_height="56dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="12dp"
             android:text="Registrarse"
-            android:textColor="@color/vibrant_pink"
-            android:fontFamily="serif"
+            android:textColor="@color/text_white"
+            android:textSize="15sp"
             app:cornerRadius="28dp"
             app:strokeColor="@color/vibrant_pink"
-            app:strokeWidth="1dp"
+            app:strokeWidth="1.5dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnLogin" />

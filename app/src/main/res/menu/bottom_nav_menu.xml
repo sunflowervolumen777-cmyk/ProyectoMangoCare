@@ -1,8 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/nav_home" android:icon="@android:drawable/ic_menu_myplaces" android:title="Inicio" />
-    <item android:id="@+id/nav_pets" android:icon="@android:drawable/ic_menu_camera" android:title="Mascotas" />
-    <item android:id="@+id/nav_care" android:icon="@android:drawable/ic_menu_agenda" android:title="Cuidados" />
-    <item android:id="@+id/nav_walks" android:icon="@android:drawable/ic_menu_mylocation" android:title="Paseos" />
-    <item android:id="@+id/nav_profile" android:icon="@android:drawable/ic_menu_my_calendar" android:title="Perfil" />
+
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_nav_home"
+        android:title="Inicio" />
+
+    <item
+        android:id="@+id/nav_pets"
+        android:icon="@drawable/ic_paw_placeholder"
+        android:title="Mascotas" />
+
+    <item
+        android:id="@+id/nav_care"
+        android:icon="@drawable/ic_nav_heart"
+        android:title="Cuidados" />
+
+    <item
+        android:id="@+id/nav_walks"
+        android:icon="@drawable/ic_nav_pin"
+        android:title="Paseos" />
+
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_user_avatar"
+        android:title="Perfil" />
+
 </menu>

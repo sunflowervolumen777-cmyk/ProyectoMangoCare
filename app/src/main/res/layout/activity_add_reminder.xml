@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_gradient"
+    android:background="@drawable/bg_magical"
     android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -11,124 +11,222 @@
         android:layout_height="wrap_content"
         android:padding="24dp">
 
-        <TextView
-            android:id="@+id/tvTitleAddReminder"
+        <!-- Cabecera con icono -->
+        <LinearLayout
+            android:id="@+id/headerAddReminder"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Nuevo Recordatorio ⏰"
-            android:textColor="@color/text_white"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Seleccionar Mascota -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilSelectPet"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_sparkle"
+                app:tint="@color/soft_peach" />
+
+            <TextView
+                android:id="@+id/tvTitleAddReminder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="Nuevo Recordatorio"
+                android:textColor="@color/text_white"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSubAddReminder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Programa comidas, medicamentos o controles."
+            android:textColor="@color/text_light_purple"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/headerAddReminder" />
+
+        <!-- Contenedor tipo tarjeta oscura -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardFormReminder"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            app:boxStrokeColor="@color/vibrant_pink"
-            app:hintTextColor="@color/vibrant_pink"
+            app:cardBackgroundColor="#24133D"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#3E2366"
+            app:strokeWidth="1dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvTitleAddReminder">
-            <AutoCompleteTextView
-                android:id="@+id/dropdownSelectPet"
+            app:layout_constraintTop_toBottomOf="@id/tvSubAddReminder">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Selecciona una mascota"
-                android:inputType="none"
-                android:textColor="@color/text_white" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:orientation="vertical"
+                android:padding="20dp">
 
-        <!-- Tipo de recordatorio -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilReminderType"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:boxStrokeColor="@color/vibrant_pink"
-            app:hintTextColor="@color/vibrant_pink"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilSelectPet">
-            <AutoCompleteTextView
-                android:id="@+id/dropdownReminderType"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Tipo (Alimentación, Medicamento...)"
-                android:inputType="none"
-                android:textColor="@color/text_white" />
-        </com.google.android.material.textfield.TextInputLayout>
+                <!-- Seleccionar Mascota -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilSelectPet"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundColor="#180C2B"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/vibrant_pink"
+                    app:endIconTint="@color/soft_peach"
+                    app:hintTextColor="@color/soft_peach">
 
-        <!-- Título -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilReminderTitle"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:boxStrokeColor="@color/vibrant_pink"
-            app:hintTextColor="@color/vibrant_pink"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilReminderType">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etReminderTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="¿Qué hay que hacer? (Ej. Dar comida)"
-                android:textColor="@color/text_white" />
-        </com.google.android.material.textfield.TextInputLayout>
+                    <AutoCompleteTextView
+                        android:id="@+id/dropdownSelectPet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Selecciona una mascota"
+                        android:inputType="none"
+                        android:textColor="@color/text_white" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Fecha y Hora -->
-        <LinearLayout
-            android:id="@+id/layoutDateHour"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal"
-            android:weightSum="2"
-            app:layout_constraintTop_toBottomOf="@id/tilReminderTitle">
+                <!-- Tipo de recordatorio -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilReminderType"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:boxBackgroundColor="#180C2B"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/vibrant_pink"
+                    app:endIconTint="@color/soft_peach"
+                    app:hintTextColor="@color/soft_peach">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSelectDate"
-                android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_weight="1"
-                android:layout_marginEnd="8dp"
-                android:text="Fecha"
-                android:backgroundTint="@color/dark_purple_surface"
-                app:cornerRadius="12dp" />
+                    <AutoCompleteTextView
+                        android:id="@+id/dropdownReminderType"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Tipo (Alimentación, Medicamento...)"
+                        android:inputType="none"
+                        android:textColor="@color/text_white" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSelectTime"
-                android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_weight="1"
-                android:layout_marginStart="8dp"
-                android:text="Hora"
-                android:backgroundTint="@color/dark_purple_surface"
-                app:cornerRadius="12dp" />
-        </LinearLayout>
+                <!-- Título -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilReminderTitle"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:boxBackgroundColor="#180C2B"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/vibrant_pink"
+                    app:hintTextColor="@color/soft_peach">
 
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etReminderTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="¿Qué hay que hacer? (Ej. Dar pastilla)"
+                        android:textColor="@color/text_white" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Botones Fecha y Hora -->
+                <LinearLayout
+                    android:id="@+id/layoutDateHour"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSelectDate"
+                        android:layout_width="0dp"
+                        android:layout_height="54dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#180C2B"
+                        android:text="Fecha"
+                        android:textColor="@color/text_white"
+                        app:cornerRadius="16dp"
+                        app:icon="@android:drawable/ic_menu_today"
+                        app:iconTint="@color/soft_peach"
+                        app:strokeColor="#4A2B7A"
+                        app:strokeWidth="1dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSelectTime"
+                        android:layout_width="0dp"
+                        android:layout_height="54dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#180C2B"
+                        android:text="Hora"
+                        android:textColor="@color/text_white"
+                        app:cornerRadius="16dp"
+                        app:icon="@android:drawable/ic_menu_recent_history"
+                        app:iconTint="@color/soft_peach"
+                        app:strokeColor="#4A2B7A"
+                        app:strokeWidth="1dp" />
+                </LinearLayout>
+
+                <!-- Opción de Repetición -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilRepeatOption"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:boxBackgroundColor="#180C2B"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/vibrant_pink"
+                    app:endIconTint="@color/soft_peach"
+                    app:hintTextColor="@color/soft_peach">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/dropdownRepeatOption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Repetir"
+                        android:inputType="none"
+                        android:text="No repetir"
+                        android:textColor="@color/text_white" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Botón Guardar -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveReminder"
             android:layout_width="0dp"
             android:layout_height="56dp"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="24dp"
             android:backgroundTint="@color/vibrant_pink"
             android:text="Guardar Recordatorio"
+            android:textColor="@color/white"
             android:textSize="16sp"
-            app:cornerRadius="16dp"
+            android:textStyle="bold"
+            app:cornerRadius="20dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layoutDateHour" />
+            app:layout_constraintTop_toBottomOf="@id/cardFormReminder" />
 
         <ProgressBar
             android:id="@+id/progressBarReminder"

@@ -5,57 +5,69 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="@color/dark_purple_surface"
-    app:cardCornerRadius="20dp"
+    app:cardBackgroundColor="#24133D"
+    app:cardCornerRadius="24dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/vibrant_pink"
+    app:strokeColor="#55FF4081"
     app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp"
-        android:gravity="center_vertical">
+        android:padding="16dp">
 
-        <!-- Foto de la mascota -->
+        <!-- Foto circular de la mascota -->
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imgPet"
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            android:background="@color/dark_purple_bg"
-            android:padding="16dp"
-            android:src="@android:drawable/ic_menu_camera"
-            app:tint="@color/vibrant_pink"
+            android:layout_width="74dp"
+            android:layout_height="74dp"
+            android:background="#180C2B"
+            android:padding="18dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_paw_placeholder"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
             app:strokeColor="@color/vibrant_pink"
-            app:strokeWidth="2dp" />
+            app:strokeWidth="2dp"
+            app:tint="@color/vibrant_pink" />
 
-        <!-- Nombre y Energía -->
+        <!-- Nombre, píldora de especie y Energía -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="16dp"
+            android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvPetName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nombre"
+                android:text="Mango ♀"
                 android:textColor="@color/text_white"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:fontFamily="serif" />
+                android:textSize="19sp"
+                android:textStyle="bold" />
 
-            <!-- Estrellitas de Energía -->
+            <TextView
+                android:id="@+id/tvPetDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_pill_peach"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="2dp"
+                android:text="Gato • 2 años"
+                android:textColor="#2D1B36"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
             <RatingBar
                 android:id="@+id/ratingPetEnergy"
                 style="?android:attr/ratingBarStyleSmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:isIndicator="true"
                 android:numStars="5"
                 android:progressTint="@color/soft_peach"
@@ -66,7 +78,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="›"
-            android:textColor="@color/text_white"
-            android:textSize="28sp" />
+            android:textColor="@color/soft_peach"
+            android:textSize="26sp"
+            android:textStyle="bold" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

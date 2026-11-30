@@ -71,6 +71,7 @@ public class PetsFragment extends Fragment {
                         petList.clear();
                         for (QueryDocumentSnapshot document : task.getResult()) {
                             PetModel pet = document.toObject(PetModel.class);
+                            if (pet.getId() == null) pet.setId(document.getId());
                             petList.add(pet);
                         }
                         adapter.notifyDataSetChanged();

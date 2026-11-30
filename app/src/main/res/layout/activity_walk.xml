@@ -5,92 +5,125 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_magical"
-    android:padding="24dp">
+    android:padding="20dp">
 
-    <!-- Botón Atrás -->
+    <!-- Cabecera superior -->
     <ImageView
         android:id="@+id/btnBackWalk"
         android:layout_width="32dp"
         android:layout_height="32dp"
-        android:src="@android:drawable/ic_menu_revert"
+        android:src="@drawable/ic_arrow_back"
         app:tint="@color/text_white"
+        app:layout_constraintBottom_toBottomOf="@id/tvWalkTitle"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="@id/tvWalkTitle" />
 
     <TextView
         android:id="@+id/tvWalkTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:text="Paseo en curso"
         android:textColor="@color/text_white"
-        android:textSize="24sp"
+        android:textSize="21sp"
         android:textStyle="bold"
-        android:fontFamily="serif"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnBackWalk" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Zona del mapa (Por ahora es un placeholder visual) -->
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardMap"
-        style="@style/MangoCareCard"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="24dp"
-        app:cardBackgroundColor="#2A193B"
-        app:layout_constraintTop_toBottomOf="@id/tvWalkTitle"
-        app:layout_constraintBottom_toTopOf="@id/cardStats"
-        android:layout_marginBottom="16dp">
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        app:cardBackgroundColor="@color/vibrant_pink"
+        app:cardCornerRadius="19dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintBottom_toBottomOf="@id/tvWalkTitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvWalkTitle">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:layout_gravity="center"
-            android:text="🗺️ Mapa GPS Aquí"
-            android:textColor="@color/text_light_purple"
-            android:textSize="18sp"/>
+            android:src="@drawable/ic_paw_placeholder"
+            app:tint="@color/white" />
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Panel de Estadísticas y Botones -->
+    <!-- Mapa OpenStreetMap -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardMap"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="#24133D"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#4A2B7A"
+        app:strokeWidth="1dp"
+        app:layout_constraintBottom_toTopOf="@id/cardStats"
+        app:layout_constraintTop_toBottomOf="@id/tvWalkTitle">
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/mapWalk"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Panel de Estadísticas: Duración, Distancia y Pasos -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardStats"
-        style="@style/MangoCareCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/dark_purple_surface"
+        app:cardBackgroundColor="#24133D"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#3E2366"
+        app:strokeWidth="1dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="18dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:weightSum="2">
+                android:weightSum="3">
 
-                <!-- Tiempo -->
+                <!-- Duración -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
-                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_recent_history" app:tint="@color/vibrant_pink"/>
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@android:drawable/ic_menu_recent_history"
+                        app:tint="@color/soft_peach" />
+
                     <TextView
                         android:id="@+id/tvWalkTime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="4dp"
                         android:text="00:00:00"
                         android:textColor="@color/text_white"
-                        android:textSize="24sp"
-                        android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Duración" android:textColor="@color/text_light_purple" android:textSize="12sp"/>
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Duración"
+                        android:textColor="@color/text_light_purple"
+                        android:textSize="11sp" />
                 </LinearLayout>
 
                 <!-- Distancia -->
@@ -100,27 +133,75 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
-                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_mylocation" app:tint="@color/vibrant_pink"/>
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_nav_pin"
+                        app:tint="@color/soft_peach" />
+
                     <TextView
                         android:id="@+id/tvWalkDistance"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="0.0 km"
+                        android:layout_marginTop="4dp"
+                        android:text="0.00 km"
                         android:textColor="@color/text_white"
-                        android:textSize="24sp"
-                        android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Distancia" android:textColor="@color/text_light_purple" android:textSize="12sp"/>
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Distancia"
+                        android:textColor="@color/text_light_purple"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- Pasos (Acelerómetro) -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_paw_placeholder"
+                        app:tint="@color/vibrant_pink" />
+
+                    <TextView
+                        android:id="@+id/tvWalkSteps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="0"
+                        android:textColor="@color/text_white"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pasos"
+                        android:textColor="@color/text_light_purple"
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnFinishWalk"
-                style="@style/MangoCareButton"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="18dp"
+                android:backgroundTint="@color/vibrant_pink"
                 android:text="Finalizar paseo"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:cornerRadius="28dp"
                 app:icon="@android:drawable/ic_media_pause"
                 app:iconGravity="textStart"
                 app:iconTint="@color/white" />

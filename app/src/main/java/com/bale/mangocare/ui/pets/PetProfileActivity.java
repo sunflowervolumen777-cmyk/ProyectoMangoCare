@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
 import com.cloudinary.android.MediaManager;
@@ -42,8 +43,8 @@ public class PetProfileActivity extends AppCompatActivity {
     private Uri newImageUri;
 
     private final String CLOUD_NAME = "vk7mv8tn";
-    private final String API_KEY = "TU_API_KEY_AQUI";
-    private final String UPLOAD_PRESET = "TU_UPLOAD_PRESET_AQUI";
+    private final String API_KEY = "491717381912541";
+    private final String UPLOAD_PRESET = "mangocare";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,12 +57,7 @@ public class PetProfileActivity extends AppCompatActivity {
         pet = (PetModel) getIntent().getSerializableExtra("pet_data");
 
         if (pet != null) {
-            petIdString = pet.getId(); // Guardamos el ID
-
-            TextView tvName = findViewById(R.id.tvProfileName);
-            TextView tvSpecies = findViewById(R.id.tvProfileSpecies);
-            TextView tvAge = findViewById(R.id.tvProfileAge);
-            TextView tvWeight = findViewById(R.id.tvProfileWeight);
+            petIdString = pet.getId();
 
             ImageView btnBack = findViewById(R.id.btnBack);
             ImageView btnEditPet = findViewById(R.id.btnEditPet);
@@ -83,7 +79,6 @@ public class PetProfileActivity extends AppCompatActivity {
                 startActivity(webIntent);
             });
 
-
             imgPetProfile = findViewById(R.id.imgPetProfile);
             layoutHealthRecords = findViewById(R.id.layoutHealthRecords);
 
@@ -93,9 +88,7 @@ public class PetProfileActivity extends AppCompatActivity {
                 startActivity(intent);
             });
 
-            if (pet.getPhotoUrl() != null && !pet.getPhotoUrl().isEmpty()) {
-                Glide.with(this).load(pet.getPhotoUrl()).into(imgPetProfile);
-            }
+            mostrarFotoMascota(pet.getPhotoUrl());
 
             btnBack.setOnClickListener(v -> finish());
 
@@ -120,6 +113,23 @@ public class PetProfileActivity extends AppCompatActivity {
         }
     }
 
+    private void mostrarFotoMascota(String photoUrl) {
+        if (imgPetProfile == null) return;
+        if (photoUrl != null && !photoUrl.isEmpty()) {
+            imgPetProfile.clearColorFilter();
+            imgPetProfile.setPadding(0, 0, 0, 0);
+            Glide.with(this)
+                    .load(photoUrl)
+                    .centerCrop()
+                    .into(imgPetProfile);
+        } else {
+            int pad = (int) (32 * getResources().getDisplayMetrics().density);
+            imgPetProfile.setPadding(pad, pad, pad, pad);
+            imgPetProfile.setImageResource(R.drawable.ic_paw_placeholder);
+            imgPetProfile.setColorFilter(ContextCompat.getColor(this, R.color.vibrant_pink));
+        }
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -134,7 +144,9 @@ public class PetProfileActivity extends AppCompatActivity {
         db.collection("usuarios").document(userId).collection("mascotas").document(petIdString).get()
                 .addOnSuccessListener(documentSnapshot -> {
                     if (documentSnapshot.exists()) {
-                        pet = documentSnapshot.toObject(PetModel.class); // Actualizamos el objeto
+                        pet = documentSnapshot.toObject(PetModel.class);
+                        if (pet == null) return;
+                        if (pet.getId() == null) pet.setId(documentSnapshot.getId());
 
                         TextView tvName = findViewById(R.id.tvProfileName);
                         TextView tvSpecies = findViewById(R.id.tvProfileSpecies);
@@ -147,8 +159,10 @@ public class PetProfileActivity extends AppCompatActivity {
 
                         tvName.setText(pet.getNombre() + simbolo);
                         tvSpecies.setText(pet.getEspecie());
-                        tvAge.setText(pet.getEdad().isEmpty() ? "N/A" : pet.getEdad());
-                        tvWeight.setText(pet.getPeso().isEmpty() ? "N/A" : pet.getPeso() + " kg");
+                        tvAge.setText(pet.getEdad() == null || pet.getEdad().isEmpty() ? "N/A" : pet.getEdad());
+                        tvWeight.setText(pet.getPeso() == null || pet.getPeso().isEmpty() ? "N/A" : pet.getPeso() + " kg");
+
+                        mostrarFotoMascota(pet.getPhotoUrl());
                     }
                 });
     }
@@ -244,7 +258,9 @@ public class PetProfileActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 200 && resultCode == RESULT_OK && data != null && data.getData() != null) {
             newImageUri = data.getData();
-            Glide.with(this).load(newImageUri).into(imgPetProfile);
+            imgPetProfile.clearColorFilter();
+            imgPetProfile.setPadding(0, 0, 0, 0);
+            Glide.with(this).load(newImageUri).centerCrop().into(imgPetProfile);
             uploadNewPhoto();
         }
     }

@@ -3,11 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_reminder_row"
     android:gravity="center_vertical"
-    android:paddingVertical="12dp"
-    android:paddingHorizontal="8dp"
-    android:background="?attr/selectableItemBackground">
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="14dp">
 
     <ImageView
         android:id="@+id/imgReminderIcon"
@@ -19,8 +20,8 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
         android:layout_marginStart="16dp"
+        android:layout_weight="1"
         android:orientation="vertical">
 
         <TextView
@@ -37,14 +38,15 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Mango • 08:00"
-            android:textColor="#666666"
+            android:text="08:00"
+            android:textColor="#6B5A73"
             android:textSize="13sp" />
     </LinearLayout>
 
-    <com.google.android.material.checkbox.MaterialCheckBox
+    <CheckBox
         android:id="@+id/cbReminderDone"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:buttonTint="@color/vibrant_pink" />
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/selector_check_circle"
+        android:button="@null" />
 </LinearLayout>

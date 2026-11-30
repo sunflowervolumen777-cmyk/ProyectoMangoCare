@@ -21,7 +21,7 @@ import java.util.List;
 
 public class AddReminderActivity extends AppCompatActivity {
 
-    private AutoCompleteTextView dropdownPet, dropdownType;
+    private AutoCompleteTextView dropdownPet, dropdownType, dropdownRepeat;
     private TextInputEditText etTitle;
     private MaterialButton btnDate, btnTime, btnSave;
 
@@ -44,6 +44,7 @@ public class AddReminderActivity extends AppCompatActivity {
 
         dropdownPet = findViewById(R.id.dropdownSelectPet);
         dropdownType = findViewById(R.id.dropdownReminderType);
+        dropdownRepeat = findViewById(R.id.dropdownRepeatOption);
         etTitle = findViewById(R.id.etReminderTitle);
         btnDate = findViewById(R.id.btnSelectDate);
         btnTime = findViewById(R.id.btnSelectTime);
@@ -51,6 +52,10 @@ public class AddReminderActivity extends AppCompatActivity {
 
         String[] types = {"Alimentación", "Medicamento", "Paseo", "Consulta", "Otro"};
         dropdownType.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, types));
+
+        String[] repeatOptions = {"No repetir", "Todos los días", "Cada semana", "Cada mes"};
+        dropdownRepeat.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, repeatOptions));
+        dropdownRepeat.setText("No repetir", false);
 
         cargarMascotas();
         configurarBotonesFechaHora();
@@ -103,6 +108,7 @@ public class AddReminderActivity extends AppCompatActivity {
     private void guardarRecordatorio() {
         String type = dropdownType.getText().toString().trim();
         String title = etTitle.getText().toString().trim();
+        String repeatRule = dropdownRepeat.getText().toString().trim();
 
         if (selectedPetId.isEmpty()) {
             Toast.makeText(this, "Debes seleccionar una mascota de la lista", Toast.LENGTH_SHORT).show();
@@ -117,7 +123,7 @@ public class AddReminderActivity extends AppCompatActivity {
         btnSave.setText("Guardando...");
 
         String userId = auth.getCurrentUser().getUid();
-        ReminderModel reminder = new ReminderModel(selectedPetId, selectedPetName, title, selectedDate, selectedTime, type);
+        ReminderModel reminder = new ReminderModel(selectedPetId, selectedPetName, title, selectedDate, selectedTime, type, repeatRule);
 
         db.collection("usuarios").document(userId)
                 .collection("recordatorios")
