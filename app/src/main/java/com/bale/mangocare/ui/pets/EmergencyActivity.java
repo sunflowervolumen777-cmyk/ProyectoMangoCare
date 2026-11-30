@@ -40,8 +40,6 @@ public class EmergencyActivity extends AppCompatActivity {
             TextView tvWeight = findViewById(R.id.tvEmergencyWeight);
             TextView tvAllergies = findViewById(R.id.tvEmergencyAllergies);
             TextView tvMeds = findViewById(R.id.tvEmergencyMeds);
-            TextView tvGender = findViewById(R.id.tvEmergencyGender);
-
             ImageView btnBack = findViewById(R.id.btnBackEmergency);
             MaterialButton btnCallVet = findViewById(R.id.btnCallVet);
             MaterialButton btnImportantInfo = findViewById(R.id.btnImportantInfo);

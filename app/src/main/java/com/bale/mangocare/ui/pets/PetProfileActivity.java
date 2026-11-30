@@ -11,6 +11,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.WriteBatch;
+
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -61,6 +66,8 @@ public class PetProfileActivity extends AppCompatActivity {
 
             ImageView btnBack = findViewById(R.id.btnBack);
             ImageView btnEditPet = findViewById(R.id.btnEditPet);
+            ImageView btnDeletePet = findViewById(R.id.btnDeletePet);
+            btnDeletePet.setOnClickListener(v -> confirmarEliminar());
             TextView btnAddHealthRecord = findViewById(R.id.btnAddHealthRecord);
             MaterialButton btnEmergency = findViewById(R.id.btnEmergency);
 
@@ -113,10 +120,49 @@ public class PetProfileActivity extends AppCompatActivity {
         }
     }
 
+    private void confirmarEliminar() {
+        new AlertDialog.Builder(this)
+                .setTitle("Eliminar mascota")
+                .setMessage("¿Seguro que quieres eliminar a " + pet.getNombre()
+                        + "? Se borrarán también su historial médico y sus recordatorios. "
+                        + "Esta acción no se puede deshacer.")
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Eliminar", (d, w) -> eliminarMascota())
+                .show();
+    }
+
+    private void eliminarMascota() {
+        String userId = auth.getCurrentUser().getUid();
+        DocumentReference userRef = db.collection("usuarios").document(userId);
+        DocumentReference petRef = userRef.collection("mascotas").document(pet.getId());
+
+        petRef.collection("salud").get().addOnSuccessListener(saludSnap ->
+                        userRef.collection("recordatorios").whereEqualTo("petId", pet.getId()).get()
+                                .addOnSuccessListener(recSnap -> {
+                                    WriteBatch batch = db.batch();
+                                    for (DocumentSnapshot d : saludSnap.getDocuments()) batch.delete(d.getReference());
+                                    for (DocumentSnapshot d : recSnap.getDocuments()) batch.delete(d.getReference());
+                                    batch.delete(petRef);
+
+                                    batch.commit()
+                                            .addOnSuccessListener(v -> {
+                                                Toast.makeText(this, "Mascota eliminada", Toast.LENGTH_SHORT).show();
+                                                finish();
+                                            })
+                                            .addOnFailureListener(e ->
+                                                    Toast.makeText(this, "Error al eliminar: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                                })
+                                .addOnFailureListener(e ->
+                                        Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show()))
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show());
+    }
+
     private void mostrarFotoMascota(String photoUrl) {
         if (imgPetProfile == null) return;
         if (photoUrl != null && !photoUrl.isEmpty()) {
             imgPetProfile.clearColorFilter();
+            imgPetProfile.setImageTintList(null);
             imgPetProfile.setPadding(0, 0, 0, 0);
             Glide.with(this)
                     .load(photoUrl)
@@ -273,17 +319,20 @@ public class PetProfileActivity extends AppCompatActivity {
             config.put("cloud_name", CLOUD_NAME);
             config.put("api_key", API_KEY);
             MediaManager.init(this, config);
-        } catch (IllegalStateException e) { }
+        } catch (IllegalStateException e) {
+        }
 
-        File file = new File(getRealPathFromURI(newImageUri));
-
-        MediaManager.get().upload(file.getAbsolutePath())
+        MediaManager.get().upload(newImageUri)
                 .unsigned(UPLOAD_PRESET)
                 .callback(new UploadCallback() {
                     @Override
-                    public void onStart(String requestId) {}
+                    public void onStart(String requestId) {
+                    }
+
                     @Override
-                    public void onProgress(String requestId, long bytes, long totalBytes) {}
+                    public void onProgress(String requestId, long bytes, long totalBytes) {
+                    }
+
                     @Override
                     public void onSuccess(String requestId, Map resultData) {
                         String imageUrl = (String) resultData.get("secure_url");
@@ -296,23 +345,15 @@ public class PetProfileActivity extends AppCompatActivity {
                                     pet.setPhotoUrl(imageUrl);
                                 });
                     }
+
                     @Override
                     public void onError(String requestId, ErrorInfo error) {
                         Toast.makeText(PetProfileActivity.this, "Error: " + error.getDescription(), Toast.LENGTH_LONG).show();
                     }
-                    @Override
-                    public void onReschedule(String requestId, ErrorInfo error) {}
-                }).dispatch();
-    }
 
-    private String getRealPathFromURI(Uri contentUri) {
-        String[] proj = {MediaStore.Images.Media.DATA};
-        Cursor cursor = getContentResolver().query(contentUri, proj, null, null, null);
-        if (cursor == null) return null;
-        int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-        cursor.moveToFirst();
-        String path = cursor.getString(column_index);
-        cursor.close();
-        return path;
+                    @Override
+                    public void onReschedule(String requestId, ErrorInfo error) {
+                    }
+                }).dispatch();
     }
 }

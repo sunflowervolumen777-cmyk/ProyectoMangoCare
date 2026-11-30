@@ -54,13 +54,14 @@ public class PetAdapter extends RecyclerView.Adapter<PetAdapter.PetViewHolder> {
 
         if (pet.getPhotoUrl() != null && !pet.getPhotoUrl().isEmpty()) {
             holder.imgPet.clearColorFilter();
+            holder.imgPet.setImageTintList(null);
             holder.imgPet.setPadding(0, 0, 0, 0);
             Glide.with(holder.itemView.getContext())
                     .load(pet.getPhotoUrl())
                     .centerCrop()
                     .into(holder.imgPet);
         } else {
-            int pad = (int) (18 * holder.itemView.getResources().getDisplayMetrics().density);
+            int pad = (int) (24 * holder.itemView.getResources().getDisplayMetrics().density);
             holder.imgPet.setPadding(pad, pad, pad, pad);
             holder.imgPet.setImageResource(R.drawable.ic_paw_placeholder);
             holder.imgPet.setColorFilter(ContextCompat.getColor(holder.itemView.getContext(), R.color.vibrant_pink));

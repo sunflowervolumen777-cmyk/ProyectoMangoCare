@@ -30,6 +30,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class WalksFragment extends Fragment implements WalkAdapter.OnWalkClickListener {
 
@@ -58,7 +59,7 @@ public class WalksFragment extends Fragment implements WalkAdapter.OnWalkClickLi
     @Override
     public void onResume() {
         super.onResume();
-        cargarPaseosLocales(); // Carga desde SQLite al volver
+        cargarPaseosLocales();
     }
 
     private void cargarPaseosLocales() {
@@ -69,7 +70,10 @@ public class WalksFragment extends Fragment implements WalkAdapter.OnWalkClickLi
 
     private void elegirMascota() {
         FirebaseUser u = FirebaseAuth.getInstance().getCurrentUser();
-        if (u == null) return;
+        if (u == null) {
+            iniciarPaseoDirecto("", "Mi mascota");
+            return;
+        }
         FirebaseFirestore.getInstance().collection("usuarios").document(u.getUid())
                 .collection("mascotas").get()
                 .addOnSuccessListener(snap -> {
@@ -88,18 +92,24 @@ public class WalksFragment extends Fragment implements WalkAdapter.OnWalkClickLi
 
                     new AlertDialog.Builder(requireContext())
                             .setTitle("¿Quién sale a pasear?")
-                            .setItems(nombres, (dlg, i) -> startActivity(
-                                    new Intent(requireContext(), WalkActivity.class)
-                                            .putExtra("petId", pets.get(i).getId())
-                                            .putExtra("petName", pets.get(i).getNombre())))
+                            .setItems(nombres, (dlg, i) -> iniciarPaseoDirecto(pets.get(i).getId(), pets.get(i).getNombre()))
                             .show();
                 })
                 .addOnFailureListener(e -> {
-                    if (isAdded()) Toast.makeText(requireContext(), "Error de conexión: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    if (!isAdded()) return;
+                    // Permite iniciar paseo sin conexión para demostrar SQLite offline
+                    Toast.makeText(requireContext(), "Modo sin conexión: iniciando paseo local", Toast.LENGTH_SHORT).show();
+                    iniciarPaseoDirecto("offline", "Mascota (Local)");
                 });
     }
 
-    // --- UPDATE (Editar distancia) ---
+    private void iniciarPaseoDirecto(String petId, String petName) {
+        startActivity(new Intent(requireContext(), WalkActivity.class)
+                .putExtra("petId", petId)
+                .putExtra("petName", petName));
+    }
+
+    // --- UPDATE (Editar distancia con validación) ---
     @Override
     public void onWalkClick(WalkModel walk) {
         AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
@@ -107,25 +117,40 @@ public class WalksFragment extends Fragment implements WalkAdapter.OnWalkClickLi
 
         final EditText input = new EditText(requireContext());
         input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        input.setText(String.valueOf(walk.getDistanceMeters() / 1000));
+        input.setText(String.format(Locale.US, "%.2f", walk.getDistanceMeters() / 1000.0));
 
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+        LinearLayout container = new LinearLayout(requireContext());
+        container.setPadding(48, 16, 48, 0);
+        input.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.MATCH_PARENT);
-        input.setLayoutParams(lp);
-        builder.setView(input);
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+        container.addView(input);
+        builder.setView(container);
 
         builder.setPositiveButton("Actualizar", (dialog, which) -> {
-            double nuevaDistanciaKm = Double.parseDouble(input.getText().toString());
-            dbHelper.actualizarPaseo(Integer.parseInt(walk.getId()), nuevaDistanciaKm * 1000);
-            Toast.makeText(requireContext(), "Paseo actualizado", Toast.LENGTH_SHORT).show();
-            cargarPaseosLocales();
+            String raw = input.getText().toString().trim().replace(",", ".");
+            if (raw.isEmpty()) {
+                Toast.makeText(requireContext(), "Ingresa una distancia válida", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            try {
+                double nuevaDistanciaKm = Double.parseDouble(raw);
+                if (nuevaDistanciaKm < 0) {
+                    Toast.makeText(requireContext(), "La distancia no puede ser negativa", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                dbHelper.actualizarPaseo(Integer.parseInt(walk.getId()), nuevaDistanciaKm * 1000.0);
+                Toast.makeText(requireContext(), "Paseo actualizado", Toast.LENGTH_SHORT).show();
+                cargarPaseosLocales();
+            } catch (NumberFormatException e) {
+                Toast.makeText(requireContext(), "Formato numérico inválido", Toast.LENGTH_SHORT).show();
+            }
         });
         builder.setNegativeButton("Cancelar", (dialog, which) -> dialog.cancel());
         builder.show();
     }
 
-    // --- DELETE (Eliminar paseo) ---
+    // --- DELETE (Eliminar paseo con confirmación) ---
     @Override
     public void onWalkLongClick(WalkModel walk) {
         new AlertDialog.Builder(requireContext())

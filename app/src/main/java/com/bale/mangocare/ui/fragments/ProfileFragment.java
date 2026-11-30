@@ -146,9 +146,12 @@ public class ProfileFragment extends Fragment {
 
                             ShapeableImageView imgAvatar = getView().findViewById(R.id.imgUserAvatar);
                             if (user.getFotoPerfilUrl() != null && !user.getFotoPerfilUrl().isEmpty()) {
-                                Glide.with(this).load(user.getFotoPerfilUrl()).into(imgAvatar);
-                                imgAvatar.setPadding(0, 0, 0, 0);
-                                imgAvatar.clearColorFilter();
+                                Glide.with(this).load(user.getFotoPerfilUrl()).centerCrop().into(imgAvatar);
+                            } else {
+                                int pad = (int) (24 * getResources().getDisplayMetrics().density);
+                                imgAvatar.setPadding(pad, pad, pad, pad);
+                                imgAvatar.setImageTintList(android.content.res.ColorStateList.valueOf(
+                                        androidx.core.content.ContextCompat.getColor(requireContext(), R.color.vibrant_pink)));
                             }
                         }
                     }

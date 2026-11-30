@@ -44,6 +44,19 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerWalks" />
 
+    <!-- Ilustración pegada justo encima del botón "Iniciar nuevo paseo" -->
+    <ImageView
+        android:id="@+id/imgWalksBottomBg"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:layout_marginBottom="0dp"
+        android:alpha="100"
+        android:scaleType="fitEnd"
+        android:src="@drawable/mango7"
+        app:layout_constraintBottom_toTopOf="@id/btnStartWalk"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewWalks"
         android:layout_width="match_parent"

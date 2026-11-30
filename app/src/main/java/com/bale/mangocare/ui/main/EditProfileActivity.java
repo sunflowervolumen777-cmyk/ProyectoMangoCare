@@ -1,7 +1,6 @@
 package com.bale.mangocare.ui.main;
 
 import android.content.Intent;
-import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -21,7 +20,6 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.bale.mangocare.R;
 import com.bale.mangocare.data.model.UserModel;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -78,11 +76,18 @@ public class EditProfileActivity extends AppCompatActivity {
 
                             if (user.getFotoPerfilUrl() != null && !user.getFotoPerfilUrl().isEmpty()) {
                                 currentPhotoUrl = user.getFotoPerfilUrl();
-                                Glide.with(this).load(currentPhotoUrl).into(imgEditAvatar);
+                                mostrarFoto(currentPhotoUrl);
                             }
                         }
                     }
                 });
+    }
+
+    private void mostrarFoto(Object fuente) {
+        imgEditAvatar.setPadding(0, 0, 0, 0);
+        imgEditAvatar.clearColorFilter();
+        imgEditAvatar.setImageTintList(null);
+        Glide.with(this).load(fuente).centerCrop().into(imgEditAvatar);
     }
 
     @Override
@@ -90,7 +95,7 @@ public class EditProfileActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 300 && resultCode == RESULT_OK && data != null && data.getData() != null) {
             newImageUri = data.getData();
-            Glide.with(this).load(newImageUri).into(imgEditAvatar);
+            mostrarFoto(newImageUri);
         }
     }
 
@@ -119,30 +124,36 @@ public class EditProfileActivity extends AppCompatActivity {
             config.put("cloud_name", CLOUD_NAME);
             config.put("api_key", API_KEY);
             MediaManager.init(this, config);
-        } catch (IllegalStateException e) { }
+        } catch (IllegalStateException e) {
+        }
 
-        File file = new File(getRealPathFromURI(newImageUri));
-
-        MediaManager.get().upload(file.getAbsolutePath())
+        MediaManager.get().upload(newImageUri)
                 .unsigned(UPLOAD_PRESET)
                 .callback(new UploadCallback() {
                     @Override
-                    public void onStart(String requestId) {}
+                    public void onStart(String requestId) {
+                    }
+
                     @Override
-                    public void onProgress(String requestId, long bytes, long totalBytes) {}
+                    public void onProgress(String requestId, long bytes, long totalBytes) {
+                    }
+
                     @Override
                     public void onSuccess(String requestId, Map resultData) {
                         String imageUrl = (String) resultData.get("secure_url");
                         actualizarFirestore(nombre, telefono, imageUrl);
                     }
+
                     @Override
                     public void onError(String requestId, ErrorInfo error) {
                         btnSave.setEnabled(true);
                         btnSave.setText("Guardar Cambios");
                         Toast.makeText(EditProfileActivity.this, "Error al subir foto: " + error.getDescription(), Toast.LENGTH_LONG).show();
                     }
+
                     @Override
-                    public void onReschedule(String requestId, ErrorInfo error) {}
+                    public void onReschedule(String requestId, ErrorInfo error) {
+                    }
                 }).dispatch();
     }
 
@@ -164,16 +175,5 @@ public class EditProfileActivity extends AppCompatActivity {
                     btnSave.setText("Guardar Cambios");
                     Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
-    }
-
-    private String getRealPathFromURI(Uri contentUri) {
-        String[] proj = {MediaStore.Images.Media.DATA};
-        Cursor cursor = getContentResolver().query(contentUri, proj, null, null, null);
-        if (cursor == null) return null;
-        int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-        cursor.moveToFirst();
-        String path = cursor.getString(column_index);
-        cursor.close();
-        return path;
     }
 }

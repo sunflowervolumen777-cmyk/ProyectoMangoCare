@@ -9,11 +9,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bale.mangocare.R;
 import com.bale.mangocare.data.model.WalkModel;
 import java.util.List;
+import java.util.Locale;
 
 public class WalkAdapter extends RecyclerView.Adapter<WalkAdapter.WalkViewHolder> {
 
-    private List<WalkModel> walkList;
-    private OnWalkClickListener listener;
+    private final List<WalkModel> walkList;
+    private final OnWalkClickListener listener;
 
     public interface OnWalkClickListener {
         void onWalkClick(WalkModel walk);
@@ -35,9 +36,11 @@ public class WalkAdapter extends RecyclerView.Adapter<WalkAdapter.WalkViewHolder
     @Override
     public void onBindViewHolder(@NonNull WalkViewHolder holder, int position) {
         WalkModel walk = walkList.get(position);
-        holder.tvPet.setText(walk.getPetName() + " - " + walk.getDate());
+        holder.tvPet.setText(walk.getPetName() + "  •  " + walk.getDate());
 
-        String stats = "⏱️ " + walk.getDurationSeconds() + "s | 📍 " + String.format("%.2f", walk.getDistanceMeters() / 1000) + " km";
+        long secs = walk.getDurationSeconds();
+        String timeFormatted = secs >= 60 ? (secs / 60) + "m " + (secs % 60) + "s" : secs + "s";
+        String stats = String.format(Locale.US, "Duración: %s   •   %.2f km", timeFormatted, walk.getDistanceMeters() / 1000.0);
         holder.tvStats.setText(stats);
 
         holder.itemView.setOnClickListener(v -> listener.onWalkClick(walk));

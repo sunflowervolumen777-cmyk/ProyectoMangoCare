@@ -1,5 +1,6 @@
 package com.bale.mangocare.ui.pets;
 
+import android.media.MediaPlayer;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
@@ -101,6 +102,7 @@ public class AddPetActivity extends AppCompatActivity {
         if (requestCode == 100 && resultCode == RESULT_OK && data != null && data.getData() != null) {
             imageUri = data.getData();
             imgSelectPhoto.clearColorFilter();
+            imgSelectPhoto.setImageTintList(null);
             imgSelectPhoto.setPadding(0, 0, 0, 0);
             Glide.with(this).load(imageUri).centerCrop().into(imgSelectPhoto);
         }
@@ -153,30 +155,36 @@ public class AddPetActivity extends AppCompatActivity {
                 config.put("cloud_name", CLOUD_NAME);
                 config.put("api_key", API_KEY);
                 MediaManager.init(this, config);
-            } catch (IllegalStateException e) { }
+            } catch (IllegalStateException e) {
+            }
 
-            File file = new File(getRealPathFromURI(imageUri));
-
-            MediaManager.get().upload(file.getAbsolutePath())
+            MediaManager.get().upload(imageUri)
                     .unsigned(UPLOAD_PRESET)
                     .callback(new UploadCallback() {
                         @Override
-                        public void onStart(String requestId) {}
+                        public void onStart(String requestId) {
+                        }
+
                         @Override
-                        public void onProgress(String requestId, long bytes, long totalBytes) {}
+                        public void onProgress(String requestId, long bytes, long totalBytes) {
+                        }
+
                         @Override
                         public void onSuccess(String requestId, Map resultData) {
                             String imageUrl = (String) resultData.get("secure_url");
                             savePetToFirestore(userId, name, finalSpecies, breed, age, weight, finalGender, imageUrl);
                         }
+
                         @Override
                         public void onError(String requestId, ErrorInfo error) {
                             Toast.makeText(AddPetActivity.this, "Error al subir foto: " + error.getDescription(), Toast.LENGTH_LONG).show();
                             progressBar.setVisibility(View.GONE);
                             btnSave.setEnabled(true);
                         }
+
                         @Override
-                        public void onReschedule(String requestId, ErrorInfo error) {}
+                        public void onReschedule(String requestId, ErrorInfo error) {
+                        }
                     }).dispatch();
         }
     }
@@ -194,7 +202,7 @@ public class AddPetActivity extends AppCompatActivity {
                 .addOnSuccessListener(documentReference -> {
                     documentReference.update("id", documentReference.getId());
                     Toast.makeText(this, "¡Mascota guardada con éxito!", Toast.LENGTH_SHORT).show();
-                    finish();
+                    reproducirSonidoYSalir();
                 })
                 .addOnFailureListener(e -> {
                     progressBar.setVisibility(View.GONE);
@@ -203,14 +211,21 @@ public class AddPetActivity extends AppCompatActivity {
                 });
     }
 
-    private String getRealPathFromURI(Uri contentUri) {
-        String[] proj = {MediaStore.Images.Media.DATA};
-        Cursor cursor = getContentResolver().query(contentUri, proj, null, null, null);
-        if (cursor == null) return null;
-        int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-        cursor.moveToFirst();
-        String path = cursor.getString(column_index);
-        cursor.close();
-        return path;
+    private void reproducirSonidoYSalir() {
+        MediaPlayer mp = MediaPlayer.create(this, R.raw.cat);
+        if (mp == null) {
+            finish();
+            return;
+        }
+        mp.setOnCompletionListener(player -> {
+            player.release();
+            finish();
+        });
+        mp.setOnErrorListener((player, what, extra) -> {
+            player.release();
+            finish();
+            return true;
+        });
+        mp.start();
     }
 }
